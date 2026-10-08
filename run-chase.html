@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run Chase</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{
+  --grass:#1E5A38; --grass-deep:#164530; --crease:#F6F3E8; --straw:#E8D9A8;
+  --ball:#C9341C; --six:#F2B134; --ink:#17201B; --ink-soft:#4C5A52; --board:#0F1F18; --board-text:#F6F3E8;
+  --ok:#2E8B57; --bad:#C9341C;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --grass:#143A27; --grass-deep:#0E2B1D; --crease:#1C2A22; --ink:#F0EDE2; --ink-soft:#B4BDB6; --straw:#2A3A30; } }
+:root[data-theme="dark"]{ --grass:#143A27; --grass-deep:#0E2B1D; --crease:#1C2A22; --ink:#F0EDE2; --ink-soft:#B4BDB6; --straw:#2A3A30; }
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Nunito",Verdana,"Segoe UI",system-ui,sans-serif;background:var(--grass);color:var(--ink);
+  background-image:repeating-linear-gradient(90deg,transparent 0 56px,rgba(255,255,255,.035) 56px 112px);-webkit-font-smoothing:antialiased}
+.wrap{max-width:460px;margin:0 auto;padding:14px 14px 28px;display:flex;flex-direction:column;gap:14px;min-height:100%}
+
+/* scoreboard */
+.board{background:var(--board);color:var(--board-text);border-radius:14px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.board .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.score{font-size:46px;font-weight:900;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:18px;font-weight:800;opacity:.75;margin-left:6px}
+.need{text-align:right;font-weight:800;font-size:15px;line-height:1.25;opacity:.92;max-width:50%}
+.need b{font-size:22px;color:var(--six);display:block}
+.strip{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.12);font-variant-numeric:tabular-nums}
+.b.r4{background:var(--crease);color:var(--ink);border-color:var(--crease)}
+.b.r6{background:var(--six);color:#2A1F03;border-color:var(--six)}
+.b.w{background:var(--ball);color:#fff;border-color:var(--ball)}
+.b.gap{width:8px;background:none;border:none}
+.b.now{border-color:var(--six);border-style:dashed;color:rgba(255,255,255,.7)}
+
+/* play area */
+.pitch{background:var(--crease);border-radius:14px;padding:18px 16px 16px;flex:1;display:flex;flex-direction:column;gap:14px}
+.topic{font-size:13px;font-weight:800;color:var(--ink-soft)}
+.q{font-size:24px;font-weight:800;line-height:1.3;margin:0}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:22px;font-weight:800;text-align:left;padding:16px 18px;border-radius:12px;border:2px solid transparent;
+  background:var(--straw);color:var(--ink);cursor:pointer;min-height:60px;transition:transform .08s}
+.opt:active{transform:scale(.985)}
+.opt:focus-visible{outline:3px solid var(--six);outline-offset:2px}
+.opt.good{background:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;opacity:.95}
+.opt[disabled]:not(.good):not(.bad){opacity:.45}
+.verdict{border-radius:12px;padding:12px 14px;font-weight:800;line-height:1.35;font-size:17px;display:none}
+.verdict.show{display:block}
+.verdict.hit{background:rgba(46,139,87,.16);color:var(--ink)}
+.verdict.out{background:rgba(201,52,28,.14);color:var(--ink)}
+.verdict span{display:block;font-weight:600;font-size:16px;color:var(--ink-soft);margin-top:4px}
+.btn{font:inherit;font-size:20px;font-weight:900;padding:16px;border-radius:12px;border:0;background:var(--ball);color:#fff;cursor:pointer;width:100%}
+.btn.quiet{background:transparent;color:var(--ink);border:2px solid var(--ink-soft)}
+.btn:focus-visible{outline:3px solid var(--six);outline-offset:2px}
+
+/* start / end */
+.hero{display:flex;flex-direction:column;gap:12px}
+.hero h1{font-size:44px;line-height:.95;margin:0;font-weight:900;letter-spacing:-1px}
+.hero p{margin:0;font-size:18px;font-weight:600;line-height:1.45;color:var(--ink-soft)}
+.rules{display:grid;gap:8px;font-size:17px;font-weight:700;line-height:1.35}
+.rules div{display:flex;gap:10px;align-items:flex-start}
+.rules .b{flex:none}
+.result{font-size:34px;font-weight:900;line-height:1.1;margin:0}
+.sub{font-size:18px;font-weight:700;color:var(--ink-soft);margin:0;line-height:1.4}
+.card{background:var(--straw);border-radius:12px;padding:12px 14px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card ul{margin:0;padding-left:18px;font-weight:700;line-height:1.5;font-size:16px}
+.best{font-size:14px;font-weight:800;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+// ---------- question generators (each returns {q, a, opts, why, topic, clip}) ----------
+const R = n => Math.floor(Math.random()*n);
+const pick = arr => arr[R(arr.length)];
+const fix = (n,d) => Number(n.toFixed(d));
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const uniq = (a, extras) => { const s=new Set([String(a)]); const out=[String(a)]; for(const e of extras){ if(!s.has(String(e))&&out.length<4){s.add(String(e));out.push(String(e));} } return shuffle(out); };
+
+const gens = [
+  { topic:"Multiplying decimals", clip:"U293", runs:4, make(){ const a=fix((R(8)+2)/10,1), b=fix((R(8)+2)/10,1); const ans=fix(a*b,2);
+      return {q:`Work out ${a} × ${b}`, a:String(ans), opts:uniq(ans,[fix(ans*10,2),fix(ans/10,3),fix(a+b,1),fix(ans+0.1,2)]),
+        why:`${Math.round(a*10)} × ${Math.round(b*10)} = ${Math.round(a*10)*Math.round(b*10)}, then 2 decimal places → ${ans}`}; } },
+  { topic:"Dividing by decimals", clip:"U868", runs:4, make(){ const d=pick([0.2,0.3,0.4,0.5]), r=R(50)+10, n=fix(r*d,1);
+      return {q:`Work out ${n} ÷ ${d}`, a:String(r), opts:uniq(r,[r*10,fix(r/10,1),r+2,r-3]),
+        why:`×10 both: ${fix(n*10,0)} ÷ ${fix(d*10,0)} = ${r}`}; } },
+  { topic:"HCF", clip:"U529", runs:6, make(){ const g=pick([4,6,8,9,12]); const pr=pick([[2,3],[3,5],[2,5],[3,4],[2,7]]); const a=g*pr[0], b=g*pr[1];
+      return {q:`What is the HCF of ${a} and ${b}?`, a:String(g), opts:uniq(g,[a*b/g,g*2,g/2|| g+1,g+3]),
+        why:`${a} = ${g}×${pr[0]}, ${b} = ${g}×${pr[1]}. Shared part is ${g}.`}; } },
+  { topic:"LCM", clip:"U751", runs:6, make(){ const p=pick([[4,6,12],[6,8,24],[5,7,35],[4,10,20],[6,9,18],[8,12,24],[3,7,21]]);
+      return {q:`What is the LCM of ${p[0]} and ${p[1]}?`, a:String(p[2]), opts:uniq(p[2],[p[0]*p[1],p[2]*2,p[0]+p[1],p[2]/2]),
+        why:`${p[2]} is the first number both ${p[0]} and ${p[1]} go into.`}; } },
+  { topic:"Percentage multipliers", clip:"U332", runs:4, make(){ const up=R(2)===0; const pc=pick([5,10,15,20,25,30]); const m=up?1+pc/100:1-pc/100; const ans=fix(m,2);
+      return {q:`${up?"Increase":"Decrease"} by ${pc}%. Which multiplier?`, a:String(ans), opts:uniq(ans,[fix(up?1-pc/100:1+pc/100,2),fix(pc/100,2),fix(1+pc/10,2),fix(up?1+pc/1000:1-pc/1000,3)]),
+        why:`${up?"100% + ":"100% − "}${pc}% = ${fix(m*100,0)}% → × ${ans}`}; } },
+  { topic:"Speed", clip:"U151", runs:4, make(){ const s=pick([40,50,60,80]), t=pick([1.5,2,2.5,3]); const d=s*t;
+      return {q:`A coach does ${d} km in ${t} hours. Average speed?`, a:`${s} km/h`, opts:uniq(`${s} km/h`,[`${d-t} km/h`,`${s*2} km/h`,`${fix(d/t+10,0)} km/h`,`${d} km/h`]),
+        why:`Speed = distance ÷ time = ${d} ÷ ${t} = ${s}`}; } },
+  { topic:"Estimating", clip:"U225", runs:4, make(){ const a=fix(R(6)+2+R(9)/10+ .05,2), b=R(5)*10+10+R(9); const ra=Math.round(a), rb=Math.round(b/10)*10; const ans=ra*rb;
+      return {q:`Estimate ${a} × ${b}`, a:String(ans), opts:uniq(ans,[ans*10,ans+ra,ans/10,Math.round(a*b)===ans?ans+50:Math.round(a*b)]),
+        why:`Round to 1 s.f.: ${ra} × ${rb} = ${ans}`}; } },
+  { topic:"Pythagoras", clip:"U385", runs:6, make(){ const tr=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]]);
+      return {q:`Right-angled triangle. Short sides ${tr[0]} cm and ${tr[1]} cm. Longest side?`, a:`${tr[2]} cm`, opts:uniq(`${tr[2]} cm`,[`${tr[0]+tr[1]} cm`,`${tr[2]+2} cm`,`${tr[2]-1} cm`,`${tr[0]*tr[1]} cm`]),
+        why:`${tr[0]}² + ${tr[1]}² = ${tr[0]**2} + ${tr[1]**2} = ${tr[2]**2}, √ = ${tr[2]}`}; } },
+  { topic:"Probability (both)", clip:"U558", runs:6, make(){ const p=pick([0.2,0.3,0.4,0.5]); const ans=fix(p*p,2);
+      return {q:`Chance of a boundary each over is ${p}. Chance of one in BOTH of two overs?`, a:String(ans), opts:uniq(ans,[fix(p*2,1),p,fix(1-p,1),fix(2*p*(1-p),2)]),
+        why:`Along the branches = multiply: ${p} × ${p} = ${ans}`}; } },
+  { topic:"Mixed numbers", clip:"U793", runs:4, make(){ const w=R(3)+1, d=pick([2,3,4,5]), n=R(d-1)+1; const top=w*d+n;
+      return {q:`Write ${w} and ${n}/${d} as a top-heavy fraction`, a:`${top}/${d}`, opts:uniq(`${top}/${d}`,[`${w+n}/${d}`,`${top}/${w}`,`${w*n}/${d}`,`${top+1}/${d}`]),
+        why:`${w} × ${d} = ${w*d}, + ${n} = ${top}. So ${top}/${d}`}; } },
+  { topic:"km/h to m/s", clip:"speed conversions", runs:6, make(){ const p=pick([[36,10],[54,15],[72,20],[90,25],[108,30]]);
+      return {q:`A ball is bowled at ${p[0]} km/h. In m/s?`, a:`${p[1]} m/s`, opts:uniq(`${p[1]} m/s`,[`${p[0]/10} m/s`,`${p[1]*2} m/s`,`${p[0]} m/s`,`${p[1]+5} m/s`]),
+        why:`× 1000 ÷ 3600: ${p[0]*1000} ÷ 3600 = ${p[1]}`}; } },
+  { topic:"Recurring decimals", clip:"U689", runs:6, make(){ const p=pick([["0.444…","4/9","4"],["0.777…","7/9","7"],["0.555…","5/9","5"],["0.2727…","3/11","27"],["0.1818…","2/11","18"]]);
+      const wrong=p[2].length===1?[`${p[2]}/10`,`${p[2]}/90`,`1/${p[2]}`]:[`${p[2]}/100`,`${p[2]}/90`,`1/${p[2]}`];
+      return {q:`Write ${p[0]} as a fraction`, a:p[1], opts:uniq(p[1],wrong), why:p[2].length===1?`x = ${p[0]}, 10x − x = ${p[2]}, so 9x = ${p[2]} → ${p[2]}/9`:`100x − x = ${p[2]}, 99x = ${p[2]} → ${p[2]}/99 = ${p[1]}`}; } },
+];
+
+// ---------- game state ----------
+const BALLS=12, WKTS=5;
+let st, best=0;
+try{ best=Number(localStorage.getItem("runchase-best")||0); }catch(e){}
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function newGame(){
+  const order=shuffle(gens.slice()); const qs=[];
+  for(let i=0;i<BALLS;i++){ const g=order[i%order.length]; qs.push(Object.assign({topic:g.topic,clip:g.clip,runs:g.runs},g.make())); }
+  const target=pick([32,36,40]);
+  st={qs,ball:0,runs:0,wkts:0,strip:[],target,streak:0,log:[],answered:false};
+  render();
+}
+
+function board(){
+  const left=BALLS-st.ball, need=Math.max(st.target-st.runs,0);
+  const cells=[]; for(let i=0;i<BALLS;i++){ if(i===6) cells.push('<span class="b gap"></span>');
+    const v=st.strip[i]; let cls="b", t="";
+    if(v==="W"){cls+=" w";t="W";} else if(v===6){cls+=" r6";t="6";} else if(v===4){cls+=" r4";t="4";} else if(i===st.ball&&!st.answered){cls+=" now";t="";}
+    cells.push(`<span class="${cls}">${t}</span>`); }
+  const over=`${Math.floor(st.ball/6)}.${st.ball%6}`;
+  return `<div class="board"><div class="top"><div class="score">${st.runs}<small>– ${st.wkts}</small><small>(${over})</small></div>
+    <div class="need">${need===0?"<b>Target hit!</b>":`<b>${need} to win</b>off ${left} ball${left===1?"":"s"}`}</div></div><div class="strip">${cells.join("")}</div></div>`;
+}
+
+function render(){
+  if(!st){ app.innerHTML=`<div class="board"><div class="top"><div class="score">0<small>– 0</small><small>(0.0)</small></div><div class="need"><b>Run chase</b>2 overs</div></div></div>
+    <div class="pitch hero"><h1>Chase it down.</h1><p>Twelve balls. Each one is a quick maths question from your assessment list. Tap the answer, no typing, no clock.</p>
+    <div class="rules"><div><span class="b r4">4</span><span>Right answer scores 4 runs</span></div><div><span class="b r6">6</span><span>Trickier topics score 6</span></div><div><span class="b w">W</span><span>Wrong answer is a wicket, and you see the method. Five wickets and you're all out.</span></div></div>
+    ${best?`<div class="best">Your best score: ${best}</div>`:""}
+    <button class="btn" id="start">Open the innings</button></div>`;
+    document.getElementById("start").onclick=newGame; return; }
+  if(st.ball>=BALLS||st.wkts>=WKTS) return endScreen();
+  const q=st.qs[st.ball];
+  app.innerHTML=board()+`<div class="pitch"><div class="topic">${esc(q.topic)}</div><p class="q">${esc(q.q)}</p>
+    <div class="opts">${q.opts.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+    <div class="verdict" id="verdict"></div><button class="btn" id="next" style="display:none">Next ball</button></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(b,q));
+  document.getElementById("next").onclick=()=>{st.ball++;st.answered=false;render();window.scrollTo(0,0);};
+}
+
+function answer(btn,q){
+  if(st.answered) return; st.answered=true;
+  const right=btn.dataset.v===q.a; const v=document.getElementById("verdict");
+  app.querySelectorAll(".opt").forEach(b=>{ b.disabled=true; if(b.dataset.v===q.a) b.classList.add("good"); });
+  if(right){ st.streak++; const r=q.runs; st.runs+=r; st.strip[st.ball]=r; st.log.push({t:q.topic,c:q.clip,ok:true});
+    v.className="verdict show hit"; v.innerHTML=(r===6?"Six! ":"Four! ")+pick(["Lovely shot.","Timed that one.","Straight through the gap.","That's the way."])+(st.streak>=3?` ${st.streak} in a row.`:""); }
+  else { st.streak=0; st.wkts++; st.strip[st.ball]="W"; btn.classList.add("bad"); st.log.push({t:q.topic,c:q.clip,ok:false});
+    v.className="verdict show out"; v.innerHTML=`Out. The answer was <b>${esc(q.a)}</b>.<span>${esc(q.why)}</span>`; }
+  app.querySelector(".board").outerHTML=board();
+  document.getElementById("next").style.display="block";
+  document.getElementById("next").textContent=(st.ball+1>=BALLS||st.wkts>=WKTS)?"See the scorecard":"Next ball";
+}
+
+function endScreen(){
+  const won=st.runs>=st.target; const over=`${Math.floor(st.ball/6)}.${st.ball%6}`;
+  if(st.runs>best){ best=st.runs; try{ localStorage.setItem("runchase-best",String(best)); }catch(e){} }
+  const miss=[...new Map(st.log.filter(l=>!l.ok).map(l=>[l.t,l])).values()];
+  const hits=[...new Set(st.log.filter(l=>l.ok).map(l=>l.t))];
+  app.innerHTML=board()+`<div class="pitch"><p class="result">${won?"You chased it down.":st.wkts>=WKTS?"All out.":"Fell short."}</p>
+    <p class="sub">${st.runs} for ${st.wkts} off ${over} overs, chasing ${st.target}. ${won?"Great knock.":`Short by ${st.target-st.runs}. Next innings is yours.`}</p>
+    ${hits.length?`<div class="card"><h3>Solid today</h3><ul>${hits.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div>`:""}
+    ${miss.length?`<div class="card"><h3>Worth a quick look on Sparx</h3><ul>${miss.map(m=>`<li>${esc(m.t)} <span style="font-weight:600;color:var(--ink-soft)">(${esc(m.c)})</span></li>`).join("")}</ul></div>`:""}
+    <div class="best">Best score: ${best}</div>
+    <button class="btn" id="again">Bat again</button></div>`;
+  document.getElementById("again").onclick=newGame;
+}
+render();
+})();
+</script>
+</body>
+</html>
