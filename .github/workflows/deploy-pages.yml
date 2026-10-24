@@ -1,8 +1,9 @@
 name: Deploy static apps to GitHub Pages
 
-# One Pages site, two apps:
+# One Pages site, three apps:
 #   /                 -> Farm-Safety-Training-Pack/app  (unchanged URL)
 #   /course-builder/  -> Beas-Course-Builder/app
+#   /chainsaw/        -> Chainsaw-Safety-App/app
 #
 # A repository gets exactly ONE Pages site, and each deployment replaces the whole
 # of it. So both apps have to be assembled into a single artifact here — adding a
@@ -17,6 +18,7 @@ on:
     paths:
       - "Farm-Safety-Training-Pack/app/**"
       - "Beas-Course-Builder/app/**"
+      - "Chainsaw-Safety-App/app/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -50,11 +52,12 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf _site
-          mkdir -p _site/course-builder
+          mkdir -p _site/course-builder _site/chainsaw
           # The trailing "/." copies dotfiles too, so .nojekyll comes along.
           cp -R Farm-Safety-Training-Pack/app/. _site/
           cp -R Beas-Course-Builder/app/. _site/course-builder/
-          touch _site/.nojekyll _site/course-builder/.nojekyll
+          cp -R Chainsaw-Safety-App/app/. _site/chainsaw/
+          touch _site/.nojekyll _site/course-builder/.nojekyll _site/chainsaw/.nojekyll
           echo "--- site tree ---"
           find _site -maxdepth 2 -printf '%P\n' | sort
 

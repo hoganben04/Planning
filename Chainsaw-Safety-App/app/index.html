@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saw Ready Chainsaw Safety</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Chainsaw safety for novice users: PPE, UK law, pre-use checks, STIHL-based operation and maintenance, cross-cutting and ground work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a field app. Sticky top bar, one column of content (max 760px), tab bar
+   pinned to the bottom on phones and inline under the title on wide screens.
+   Colour: spruce green for action, lichen-grey ground, semantic red/amber/green for
+   check status, hi-vis yellow only in the hazard stripe. */
+:root {
+  --bg: #EEF0EC;
+  --surface: #FFFFFF;
+  --surface-2: #E3E7E1;
+  --ink: #18211D;
+  --muted: #56605A;
+  --line: #CDD4CC;
+  --accent: #1E5A43;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #D7E7DE;
+  --warn: #8A5300;
+  --warn-bg: #FFF1D6;
+  --danger: #B3261E;
+  --danger-bg: #FCE4E1;
+  --ok: #2D6A3E;
+  --ok-bg: #E1F0E3;
+  --hivis: #E9D21B;
+  --stripe-dark: #18211D;
+  --display: "Saira Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111714; --surface: #1A221E; --surface-2: #232D28; --ink: #E6ECE7; --muted: #9AA59E;
+    --line: #2F3A34; --accent: #6FC29B; --accent-ink: #0D1A14; --accent-soft: #1F3A2E;
+    --warn: #F0B04A; --warn-bg: #3A2C12; --danger: #F2877E; --danger-bg: #3D1C19;
+    --ok: #7FCB8F; --ok-bg: #1C3222; --hivis: #D9C41A; --stripe-dark: #0B0F0D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111714; --surface: #1A221E; --surface-2: #232D28; --ink: #E6ECE7; --muted: #9AA59E;
+  --line: #2F3A34; --accent: #6FC29B; --accent-ink: #0D1A14; --accent-soft: #1F3A2E;
+  --warn: #F0B04A; --warn-bg: #3A2C12; --danger: #F2877E; --danger-bg: #3D1C19;
+  --ok: #7FCB8F; --ok-bg: #1C3222; --hivis: #D9C41A; --stripe-dark: #0B0F0D;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--surface);
+}
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1.35rem; }
+h4 { font-size: 1.1rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--hivis); outline-offset: 2px; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+
+/* ---------- Shell ---------- */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.stripe { height: 6px; background: repeating-linear-gradient(-45deg, var(--hivis) 0 12px, var(--stripe-dark) 12px 24px); }
+.topbar-inner {
+  max-width: 820px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 10px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand b { font-family: var(--display); font-size: 1.6rem; letter-spacing: .02em; text-transform: uppercase; }
+.brand span { color: var(--muted); font-size: .85rem; }
+.tabs { display: flex; gap: 4px; margin-left: auto; }
+.tabs a {
+  font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: .04em;
+  text-transform: uppercase; text-decoration: none; color: var(--muted);
+  padding: 6px 10px; border-radius: 6px;
+}
+.tabs a[aria-current="page"] { color: var(--accent-ink); background: var(--accent); }
+.tabs a:hover:not([aria-current="page"]) { background: var(--surface-2); color: var(--ink); }
+
+main {
+  max-width: 820px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+  display: grid; gap: 20px;
+}
+@media (max-width: 720px) {
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; margin: 0; z-index: 6;
+    background: var(--surface); border-top: 1px solid var(--line);
+    padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+    justify-content: space-between;
+  }
+  .tabs a { flex: 1; text-align: center; padding: 8px 2px; font-size: .95rem; }
+  main { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .brand span { display: none; }
+  h2 { font-size: 1.6rem; }
+}
+
+/* ---------- Building blocks ---------- */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; gap: 12px; min-width: 0; }
+.eyebrow { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: .95rem; color: var(--muted); }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 65ch; }
+.prose { display: grid; gap: 12px; max-width: 68ch; }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+.prose h4 { margin-top: 8px; }
+.callout { border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 6px; border: 1px solid transparent; }
+.callout.danger { background: var(--danger-bg); border-color: var(--danger); }
+.callout.warn { background: var(--warn-bg); border-color: var(--warn); }
+.callout.ok { background: var(--ok-bg); border-color: var(--ok); }
+.callout strong:first-child { font-family: var(--display); font-size: 1.1rem; text-transform: uppercase; letter-spacing: .04em; }
+.callout.danger strong:first-child { color: var(--danger); }
+.callout.warn strong:first-child { color: var(--warn); }
+.callout.ok strong:first-child { color: var(--ok); }
+
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer; border-radius: 6px; padding: 10px 16px;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+}
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pill { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.danger { background: var(--danger-bg); color: var(--danger); }
+.pill.neutral { background: var(--surface-2); color: var(--muted); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--surface-2); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { font-variant-numeric: tabular-nums; font-family: var(--mono); white-space: nowrap; }
+
+figure { margin: 0; display: grid; gap: 6px; }
+figure svg { width: 100%; max-width: 100%; height: auto; display: block; }
+figcaption { font-size: .85rem; color: var(--muted); }
+.svg-ink { fill: none; stroke: var(--ink); stroke-width: 2; }
+.svg-fill { fill: var(--surface-2); stroke: var(--ink); stroke-width: 2; }
+.svg-danger { fill: var(--danger); fill-opacity: .35; stroke: var(--danger); stroke-width: 2; }
+.svg-text { fill: var(--ink); font-family: var(--body); font-size: 13px; }
+.svg-text-muted { fill: var(--muted); font-family: var(--body); font-size: 12px; }
+.svg-cut { stroke: var(--danger); stroke-width: 3; }
+.svg-badge { fill: var(--accent); }
+.svg-badge-text { fill: var(--accent-ink); font-family: var(--mono); font-size: 12px; font-weight: 500; }
+
+/* ---------- Home ---------- */
+.hero { display: grid; gap: 10px; }
+.hero h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); text-transform: uppercase; letter-spacing: .01em; }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: rule; }
+.rules li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; counter-increment: rule; }
+.rules li::before {
+  content: counter(rule); font-family: var(--display); font-weight: 700; font-size: 1.2rem;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-ink);
+}
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 4px; align-content: start; }
+.stat b { font-family: var(--display); font-size: 1.8rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .85rem; }
+.stat .pill { justify-self: start; }
+@media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+
+/* ---------- Learn ---------- */
+.modules { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.modules a {
+  display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center;
+  text-decoration: none; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px;
+}
+.modules a:hover { border-color: var(--accent); }
+.modules .n { font-family: var(--mono); color: var(--muted); font-size: .9rem; }
+.modules .t { display: grid; gap: 2px; min-width: 0; }
+.modules .t b { font-family: var(--display); font-size: 1.2rem; }
+.modules .t span { color: var(--muted); font-size: .88rem; }
+.module-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* ---------- Checks ---------- */
+.verdict { display: grid; gap: 6px; border-radius: var(--radius); padding: 16px; border: 2px solid var(--line); background: var(--surface); }
+.verdict b { font-family: var(--display); font-size: 1.6rem; text-transform: uppercase; letter-spacing: .03em; }
+.verdict.ok { border-color: var(--ok); background: var(--ok-bg); }
+.verdict.ok b { color: var(--ok); }
+.verdict.danger { border-color: var(--danger); background: var(--danger-bg); }
+.verdict.danger b { color: var(--danger); }
+.verdict.warn { border-color: var(--warn); background: var(--warn-bg); }
+.verdict.warn b { color: var(--warn); }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; }
+.checklist li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.checklist li:last-child { border-bottom: 0; }
+.checklist .q { display: grid; gap: 2px; min-width: 0; }
+.checklist .q small { color: var(--muted); }
+.crit { color: var(--danger); font-weight: 700; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { font: inherit; font-size: .85rem; font-weight: 600; border: 0; background: var(--surface); color: var(--muted); padding: 8px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"].ok { background: var(--ok); color: var(--surface); }
+.seg button[aria-pressed="true"].bad { background: var(--danger); color: var(--surface); }
+
+/* ---------- Tools ---------- */
+.tool-grid { display: grid; gap: 20px; }
+.field { display: grid; gap: 4px; }
+.field label { font-weight: 600; font-size: .9rem; }
+.field input, .field select {
+  font: inherit; padding: 9px 10px; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--ink); width: 100%; max-width: 240px;
+}
+.fields { display: flex; flex-wrap: wrap; gap: 14px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.readout div { background: var(--surface-2); border-radius: 6px; padding: 10px 12px; display: grid; gap: 2px; }
+.readout b { font-family: var(--mono); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.readout span { font-size: .8rem; color: var(--muted); }
+
+/* ---------- Quiz ---------- */
+.q-card { display: grid; gap: 10px; }
+.q-card .opts { display: grid; gap: 6px; }
+.q-card button.opt {
+  font: inherit; text-align: left; cursor: pointer; padding: 10px 12px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+}
+.q-card button.opt:hover:not(:disabled) { border-color: var(--accent); }
+.q-card button.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.q-card button.opt.wrong { border-color: var(--danger); background: var(--danger-bg); }
+.q-card button.opt:disabled { cursor: default; }
+.q-card .why { font-size: .92rem; color: var(--muted); }
+.scorebar { height: 10px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.scorebar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+@media (prefers-reduced-motion: reduce) { .scorebar i { transition: none; } }
+
+.muted { color: var(--muted); }
+.foot { color: var(--muted); font-size: .82rem; max-width: 70ch; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="topbar-inner">
+    <div class="brand"><b>Saw Ready</b><span>Chainsaw safety for novice users</span></div>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#learn">Learn</a>
+      <a href="#checks">Checks</a>
+      <a href="#tools">Tools</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#law">Law</a>
+    </nav>
+  </div>
+</header>
+<main id="view" tabindex="-1"></main>
+
+<script>
+(function () {
+"use strict";
+
+/* ===================================================================
+   Storage (per device). Every access is guarded: the app works without it.
+   =================================================================== */
+var KEY = "sawready.v1";
+function load() {
+  try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); return s && typeof s === "object" ? s : {}; }
+  catch (e) { return {}; }
+}
+var state = load();
+state.read = state.read || {};
+state.checks = state.checks || {};
+state.quizBest = state.quizBest || 0;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+if (state.checks.date !== today()) state.checks = { date: today(), items: {} };
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+/* ===================================================================
+   Diagrams
+   =================================================================== */
+var SVG_KICKBACK =
+'<figure><svg viewBox="0 0 420 170" role="img" aria-label="Guide bar with the kickback zone in the upper quarter of the nose">' +
+'<rect x="20" y="62" width="70" height="50" rx="6" class="svg-fill"/>' +
+'<text x="55" y="132" text-anchor="middle" class="svg-text-muted">Saw body</text>' +
+'<path d="M90 70 H330 A17 17 0 0 1 330 104 H90 Z" class="svg-fill"/>' +
+'<path d="M330 87 L330 53 A34 34 0 0 1 364 87 Z" class="svg-danger"/>' +
+'<line x1="358" y1="58" x2="388" y2="34" class="svg-ink"/>' +
+'<text x="300" y="26" class="svg-text">Kickback zone</text>' +
+'<text x="300" y="42" class="svg-text-muted">upper quarter of the nose</text>' +
+'<path d="M240 140 Q300 150 330 118" class="svg-ink" marker-end="url(#ah)"/>' +
+'<text x="150" y="150" class="svg-text-muted">Bottom of bar: pull-in (away from you)</text>' +
+'<path d="M250 50 Q200 34 150 48" class="svg-ink" marker-end="url(#ah)"/>' +
+'<text x="120" y="30" class="svg-text-muted">Top of bar: push-back (towards you)</text>' +
+'<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" style="fill:var(--ink)"/></marker></defs>' +
+'</svg><figcaption>If the moving chain in the upper quarter of the bar nose touches wood, the saw can be thrown up and back towards your face in a fraction of a second.</figcaption></figure>';
+
+function logDiagram(kind) {
+  // kind "both": supported at both ends. kind "one": supported at one end, overhanging.
+  var both = kind === "both";
+  var s = '<svg viewBox="0 0 420 170" role="img" aria-label="' + (both ? "Log supported at both ends: compression on top, tension underneath" : "Log supported at one end: tension on top, compression underneath") + '">';
+  s += '<line x1="10" y1="150" x2="410" y2="150" class="svg-ink" style="stroke:var(--line)"/>';
+  if (both) {
+    s += '<path d="M40 128 L60 150 L20 150 Z" class="svg-fill"/><path d="M360 128 L380 150 L340 150 Z" class="svg-fill"/>';
+    s += '<path d="M20 80 Q210 104 400 80 L400 128 Q210 152 20 128 Z" class="svg-fill"/>';
+    s += '<text x="210" y="72" text-anchor="middle" class="svg-text">Compression (top)</text>';
+    s += '<text x="210" y="166" text-anchor="middle" class="svg-text">Tension (underneath)</text>';
+    s += '<line x1="210" y1="92" x2="210" y2="108" class="svg-cut"/><circle cx="232" cy="98" r="10" class="svg-badge"/><text x="232" y="102" text-anchor="middle" class="svg-badge-text">1</text>';
+    s += '<line x1="210" y1="140" x2="210" y2="108" class="svg-cut" stroke-dasharray="4 3"/><circle cx="232" cy="130" r="10" class="svg-badge"/><text x="232" y="134" text-anchor="middle" class="svg-badge-text">2</text>';
+  } else {
+    s += '<path d="M60 128 L80 150 L40 150 Z" class="svg-fill"/>';
+    s += '<path d="M10 80 L250 80 Q340 86 400 100 L400 136 Q340 122 250 116 L10 116 Z" class="svg-fill"/>';
+    s += '<text x="300" y="72" text-anchor="middle" class="svg-text">Tension (top)</text>';
+    s += '<text x="300" y="160" text-anchor="middle" class="svg-text">Compression (underneath)</text>';
+    s += '<line x1="300" y1="126" x2="300" y2="110" class="svg-cut"/><circle cx="322" cy="122" r="10" class="svg-badge"/><text x="322" y="126" text-anchor="middle" class="svg-badge-text">1</text>';
+    s += '<line x1="300" y1="86" x2="300" y2="110" class="svg-cut" stroke-dasharray="4 3"/><circle cx="322" cy="94" r="10" class="svg-badge"/><text x="322" y="98" text-anchor="middle" class="svg-badge-text">2</text>';
+  }
+  s += '</svg>';
+  return s;
+}
+var SVG_LOGS =
+'<figure>' + logDiagram("both") + '<figcaption><b>Supported at both ends.</b> The log sags in the middle. Cut 1 from the top about a third of the way through, then cut 2 up from underneath to meet it.</figcaption></figure>' +
+'<figure>' + logDiagram("one") + '<figcaption><b>Supported at one end (overhanging).</b> The free end droops. Cut 1 up from underneath about a third of the way, then cut 2 down from the top to meet it.</figcaption></figure>';
+
+/* ===================================================================
+   Learning modules
+   =================================================================== */
+var MODULES = [
+{ id: "m1", title: "Is this job for you?", sum: "What a novice may and may not do, training and supervision",
+  body: [
+  '<p>This app covers <b>maintenance, cross-cutting and ground work</b> with a petrol chainsaw: cutting timber that is already on the ground into lengths, and looking after the saw. It is based on STIHL saws because they are among the most common in UK land work, but the rules apply to every make.</p>',
+  '<div class="callout danger"><strong>Not for novices</strong><p>Felling standing trees, windblown or uprooted trees, hung-up trees, timber under heavy side tension (spring poles), climbing or working off ladders, and anything near overhead power lines. Stop and get a qualified operator.</p></div>',
+  '<h4>Training and certificates</h4>',
+  '<p>The law requires that anyone using a chainsaw at work is trained and competent. HSE guidance is that chainsaw operators should hold a certificate of competence or national competence award for the work they do, unless they are being trained under close supervision. For this work, the recognised courses are:</p>',
+  '<ul><li><b>Chainsaw Maintenance and Cross-cutting</b> (Level 2 Award), from Lantra Awards or City &amp; Guilds NPTC. This used to be called CS30.</li><li><b>Emergency First Aid at Work +F</b> (forestry add-on). Strongly recommended for anyone working with chainsaws.</li><li>Felling and snedding small trees is a separate course (formerly CS31). Do not do it until you have it.</li></ul>',
+  '<p>There is a narrow exception in agriculture for people who used chainsaws before 5 December 1998 as part of farm work. They must still be trained and competent. A novice will not fall under it.</p>',
+  '<h4>Supervision</h4>',
+  '<ul><li>Until you are certificated, work only under the direct supervision of a competent operator.</li><li>Under-18s need a specific written risk assessment from their employer, and close supervision.</li><li>Never work alone with a chainsaw. If lone work truly cannot be avoided, there must be a check-in system that raises the alarm if you do not report in.</li></ul>',
+  '<p>The STIHL instruction manual for your model is the final word on that saw. Read it before first use.</p>'
+  ].join("") },
+
+{ id: "m2", title: "Know your saw", sum: "Parts and safety features on a STIHL petrol saw",
+  body: [
+  '<p>Learn where these are on your own saw before you start it. Every one of them is safety equipment. A saw with any of them missing or broken must not be used.</p>',
+  '<div class="table-wrap"><table><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody>',
+  '<tr><td><b>Front hand guard / chain brake lever</b></td><td>Pushing it forward (or a hard kickback jolt) stops the chain within a fraction of a second. Pull it back towards the front handle to release.</td></tr>',
+  '<tr><td><b>Throttle trigger lockout</b></td><td>The throttle trigger will not move unless your palm presses the lockout on the rear handle. Stops accidental revving.</td></tr>',
+  '<tr><td><b>Master control lever / stop switch</b></td><td>On STIHL saws, one lever sets choke, warm start, run and stop (marked 0 or a stop symbol). It must stop the engine every time.</td></tr>',
+  '<tr><td><b>Chain catcher</b></td><td>A hook under the bar, near the body. Catches a broken or derailed chain before it whips back at your right hand.</td></tr>',
+  '<tr><td><b>Rear hand guard</b></td><td>The wide lower part of the rear handle. Protects your right hand from a broken chain and branches.</td></tr>',
+  '<tr><td><b>Anti-vibration (AV) system</b></td><td>Springs or rubber mounts between engine and handles. Reduces the vibration reaching your hands. Worn mounts make the saw feel loose and buzz more.</td></tr>',
+  '<tr><td><b>Muffler and spark arrestor</b></td><td>Reduces noise and stops sparks leaving the exhaust. Gets very hot: never touch it, and keep it clear of dry grass and sawdust.</td></tr>',
+  '<tr><td><b>Bucking spikes (dogs)</b></td><td>Metal teeth by the bar. Dig them into the log to pivot the saw and take the strain off your arms.</td></tr>',
+  '<tr><td><b>Guide bar and chain</b></td><td>The cutting parts. Use the bar and chain combination listed in the manual. STIHL low-kickback chains (marked with green drive links on many models) are best for novices.</td></tr>',
+  '<tr><td><b>Chain tensioner</b></td><td>Either a screw on the side of the saw, or the tool-free STIHL Quick Chain Adjuster (B models) with a thumbwheel.</td></tr>',
+  '<tr><td><b>Decompression valve and fuel pump bulb</b></td><td>Fitted on many models. The valve makes pulling the starter easier. The bulb (primer) fills the carburettor before a cold start.</td></tr>',
+  '</tbody></table></div>',
+  '<p>Machines bought for work must carry a UKCA or CE mark and come with a declaration of conformity and an instruction manual in English. Never remove, bypass or tape over a safety device.</p>'
+  ].join("") },
+
+{ id: "m3", title: "PPE: what to wear", sum: "Head to toe, with the standards to look for",
+  body: [
+  '<p>Personal protective equipment is the last line of defence, not the first. Good technique and a well-maintained saw do most of the work. But chainsaw PPE does save limbs: the fibres in chainsaw trousers pull out and jam the sprocket before the chain gets through.</p>',
+  '<div class="table-wrap"><table><thead><tr><th>Item</th><th>Look for</th><th>Notes</th></tr></thead><tbody>',
+  '<tr><td><b>Safety helmet</b></td><td class="mono">EN 397</td><td>Check the date stamped inside; follow the maker\'s replacement interval. Replace after any hard impact.</td></tr>',
+  '<tr><td><b>Eye protection</b></td><td class="mono">EN 1731 mesh visor or EN 166 glasses</td><td>Wood chips and chain fragments. Glasses under a mesh visor for fine dust.</td></tr>',
+  '<tr><td><b>Hearing protection</b></td><td class="mono">EN 352</td><td>Petrol saws run at roughly 100–110 dB(A). Ear defenders are mandatory.</td></tr>',
+  '<tr><td><b>Chainsaw gloves</b></td><td class="mono">EN ISO 11393-4</td><td>Gloves with cut protection on the back of the left hand are recommended.</td></tr>',
+  '<tr><td><b>Leg protection</b></td><td class="mono">EN ISO 11393-2</td><td>Design A (front protection) is normal for ground work. Class 1 (20 m/s chain speed) is the usual minimum; pick a class at or above your saw\'s chain speed.</td></tr>',
+  '<tr><td><b>Chainsaw boots</b></td><td class="mono">EN ISO 17249</td><td>Cut protection, steel toecap, good grip and ankle support.</td></tr>',
+  '<tr><td><b>Upper body</b></td><td class="mono">EN ISO 11393-6 (optional)</td><td>Close-fitting, nothing loose to catch. Hi-vis near roads or machines.</td></tr>',
+  '<tr><td><b>Personal first aid kit</b></td><td>Large wound dressing</td><td>Carried on you, not left in the vehicle. Add a tourniquet only if you are trained in its use.</td></tr>',
+  '</tbody></table></div>',
+  '<div class="callout warn"><strong>Replace, do not repair</strong><p>If chainsaw trousers, gloves or boots have been cut and the protective fibres pulled, they no longer protect you. Replace them. Wash protective clothing only as the label says.</p></div>',
+  '<p>The older standards EN 381-5 (legs) and EN 381-7 (gloves) have been replaced by EN ISO 11393. Kit made to the older standards may still be in use; replace it when it wears out.</p>',
+  '<p>Your employer must provide PPE free of charge, and you must wear it, look after it and report damage. Since April 2022 this duty also covers most casual and gig workers (limb (b) workers).</p>'
+  ].join("") },
+
+{ id: "m4", title: "Fuel, oil and fuelling", sum: "Mixing, safe refuelling, bar oil and COSHH",
+  body: [
+  '<h4>Fuel</h4>',
+  '<ul><li>STIHL two-stroke saws run on petrol mixed with two-stroke oil at <b>1:50</b> (20 ml of oil per litre of petrol) when using STIHL HP-series oil. Use the calculator in Tools.</li>',
+  '<li>The easiest and healthiest option is ready-mixed alkylate fuel such as STIHL MotoMix. It has far less benzene and smells less, which matters when you are breathing the exhaust all day.</li>',
+  '<li>If you mix your own, use fresh unleaded petrol and mix only enough for a few weeks. Old mixed fuel causes hard starting and engine damage.</li>',
+  '<li>Use a proper fuel can, ideally a combination can with fuel and bar oil sides and a spill-proof auto-stop spout.</li></ul>',
+  '<h4>Refuelling safely</h4>',
+  '<ol><li>Stop the engine and let it cool for a minute or two. Never refuel a running or hot saw.</li><li>No smoking, no naked flames, away from bonfires and hot exhausts.</li><li>Put the saw on bare, level ground with the filler cap up. Clean around the cap before opening.</li><li>Fill to just below the neck. Wipe up spills.</li><li>Close the cap fully. STIHL fold-out caps must be turned until locked and folded flat.</li><li>Check for leaks.</li><li><b>Move at least 3 m away from where you refuelled before starting.</b></li></ol>',
+  '<h4>Bar oil</h4>',
+  '<p>Fill the chain oil tank every time you refuel. Use proper chain oil; STIHL BioPlus is biodegradable and better for the ground and watercourses. <b>Never use waste engine oil</b>: it contains harmful substances, damages the oil pump and is bad for your skin and the environment.</p>',
+  '<h4>Health and storage</h4>',
+  '<ul><li>Petrol, two-stroke exhaust, bar oil and wood dust are all hazardous substances under COSHH. Avoid skin contact (wear gloves when fuelling), do not breathe exhaust in still air or confined spaces, and wash before eating.</li><li>Store fuel in approved, labelled containers, in a cool, ventilated place away from ignition sources. Keep the amount to what you need.</li><li>Dispose of old fuel and oil through a licensed waste route. Never pour it on the ground or into drains.</li></ul>'
+  ].join("") },
+
+{ id: "m5", title: "Pre-use checks and starting", sum: "Every time, before the first cut",
+  body: [
+  '<p>Use the <a href="#checks">Checks</a> tab to tick these off each day. If any safety-critical item fails, the saw does not get used until it is repaired.</p>',
+  '<h4>Engine off checks</h4>',
+  '<ul><li>Chain brake lever undamaged and moves freely.</li><li>Throttle trigger and lockout move freely and spring back to idle.</li><li>Master control lever / stop switch moves to stop.</li><li>Chain catcher present and undamaged. Rear hand guard intact.</li><li>Chain sharp, not damaged, correctly fitted (cutters facing forward along the top of the bar) and correctly tensioned.</li><li>Bar rails not worn or burred; nose sprocket turns freely.</li><li>Bar nuts tight. Fuel and oil caps closed, no leaks.</li><li>Handles clean and dry, free of oil and resin.</li><li>AV mounts intact. Muffler and spark arrestor secure.</li></ul>',
+  '<h4>Chain tension (cold chain, engine off, gloves on)</h4>',
+  '<p>Release the chain brake. The chain should sit snugly against the underside of the bar but still pull round the bar easily by hand. Lift the bar nose while tightening. Tighten the bar nuts after adjusting (not needed on Quick Chain Adjuster models). Re-check often, especially with a new chain. If you tension a hot chain, slacken it at the end of the day, or it can shrink as it cools and damage the bar and crankshaft.</p>',
+  '<h4>Starting (STIHL cold start, typical)</h4>',
+  '<ol><li>At least 3 m from where you refuelled. Clear area, nobody within 5 m.</li><li>Engage the chain brake.</li><li>Press the decompression valve and fuel pump bulb (if fitted; around five presses for the bulb).</li><li>Set the master control lever to the cold start (choke) position.</li><li>Put the saw on firm ground, bar clear of everything. Right foot through the rear handle, left hand firmly on the front handle.</li><li>Pull the starter grip slowly until it engages, then pull briskly. Do not let the cord snap back.</li><li>When the engine fires, move the lever to the warm start position and pull again until it runs.</li><li>Blip the throttle so the lever drops back to run and the engine idles. Release the chain brake only when ready to cut.</li></ol>',
+  '<p>Models differ (for example, saws with M-Tronic). Follow the manual for your saw. A second safe method is with the rear handle gripped firmly between your knees.</p>',
+  '<div class="callout danger"><strong>Never drop-start</strong><p>Never start a saw by holding the front handle and throwing the saw down while pulling the cord. You have no control of the bar as the chain starts to move.</p></div>',
+  '<h4>Running checks</h4>',
+  '<ul><li><b>Chain brake test:</b> engine at idle, both hands on the handles, push the hand guard forward. Open the throttle fully for no more than 3 seconds. The chain must not move.</li><li><b>Idle:</b> with the brake released the chain must not turn at idle. If it does, the idle needs adjusting or the clutch needs repair.</li><li><b>Chain oil:</b> hold the bar nose over a light surface (a stump or card) and rev. A line of oil should appear.</li><li><b>Stop:</b> the master control lever stops the engine.</li></ul>'
+  ].join("") },
+
+{ id: "m6", title: "Kickback, pull-in, push-back", sum: "The three reactive forces and how to stay in control",
+  body: [
+  SVG_KICKBACK,
+  '<h4>Kickback</h4>',
+  '<p>Kickback is the most common cause of serious chainsaw injuries to the head, face and neck. It happens when the moving chain in the upper quarter of the bar nose touches wood or anything solid, or the wood pinches the chain at the nose. The saw is thrown up and back in an arc towards you, faster than you can react.</p>',
+  '<ul><li>Keep the bar nose in sight and away from logs, branches and the ground.</li><li>Grip with both hands, thumbs and fingers wrapped round the handles. Left arm straight.</li><li>Start every cut with the chain already running at full speed.</li><li>Never cut above shoulder height.</li><li>Stand to the left of the line of the bar, not directly behind it.</li><li>Do not bore (plunge) cut until you are trained to: it uses the kickback zone on purpose.</li><li>Keep the chain sharp with correct depth gauges, and use a low-kickback chain.</li><li>The chain brake reduces the injury from kickback; it does not prevent it.</li></ul>',
+  '<h4>Pull-in</h4>',
+  '<p>Cutting with the bottom of the bar, the chain pulls the saw away from you into the wood. If the chain is stopped suddenly (by a nail, or the cut closing) the saw is snatched forward. Prevent it by having the chain at full speed before contact and setting the bucking spikes against the wood.</p>',
+  '<h4>Push-back</h4>',
+  '<p>Cutting with the top of the bar, the chain pushes the saw back towards you. If the top of the bar is pinched, the saw drives straight back at you. Prevent it by reading the tension in the log (Module 8), keeping the cut open and not twisting the bar in the cut.</p>'
+  ].join("") },
+
+{ id: "m7", title: "Planning the work and the site", sum: "Risk assessment, the 5 m zone, emergency plan",
+  body: [
+  '<p>Before any cutting, the person in charge must have a risk assessment for the job. As the operator you still need to look at the site yourself every time you arrive.</p>',
+  '<h4>Walk the site and ask</h4>',
+  '<ul><li><b>Who else is here?</b> Keep everyone at least <b>5 m</b> away while you cross-cut (two tree lengths for felling, which is not novice work). Warn the public with signs on paths. Stop the saw if anyone comes into the zone.</li><li><b>Ground:</b> slopes, mud, ice, holes, stumps, brash underfoot. Clear a working area and escape route.</li><li><b>Timber:</b> is it stable? Will it roll? Is it under tension? Is it in a pile?</li><li><b>Overhead and underground:</b> power lines, telephone lines, buried cables or pipes, fences with wire.</li><li><b>Weather and light:</b> do not work in high wind, heavy rain, ice, or failing light.</li><li><b>Fire:</b> dry grass and sawdust near a hot muffler. Keep an extinguisher or beater nearby in dry spells.</li><li><b>Wildlife:</b> nesting birds and bat roosts are protected by law. Look before cutting into brash piles, ivy-clad timber or hollow logs, especially between March and August.</li><li><b>Contaminants:</b> nails, wire, stones and soil in the timber (field boundary trees often hold old fence wire).</li></ul>',
+  '<h4>Emergency plan, set before the first cut</h4>',
+  '<ul><li>The exact location for the ambulance: postcode, what3words or grid reference, and the access route and gate.</li><li>Phone signal checked, or a radio or other means of calling for help.</li><li>Someone with first aid training on site, and the first aid kit to hand.</li><li>Where the nearest A&amp;E is.</li><li>Fuel and saw kept away from the vehicle route out.</li></ul>',
+  '<h4>Working well</h4>',
+  '<ul><li>Take regular breaks. Fatigue causes accidents and vibration damage builds up with time on the saw.</li><li>Never use a chainsaw after alcohol, drugs, or medication that makes you drowsy.</li><li>Keep both hands on the saw whenever the chain is moving. Never one-handed.</li><li>Moving between cuts: chain brake on. Moving further than a few steps, or over obstacles: engine off, carry the saw at your side with the bar pointing behind you, scabbard on for any distance.</li></ul>'
+  ].join("") },
+
+{ id: "m8", title: "Cross-cutting", sum: "Reading tension and compression, cut sequences, firewood",
+  body: [
+  '<p>Cross-cutting means cutting a felled stem or branch across its length into logs. The main skill is reading where the wood is squeezed (compression) and where it is stretched (tension). Get it wrong and the cut closes on the bar (trapping it or causing push-back) or the log splits and springs.</p>',
+  '<div class="callout ok"><strong>The rule</strong><p>Make the first, relief cut on the <b>compression</b> side, about a third of the way through. Finish with the separating cut from the <b>tension</b> side, lining up with the first cut.</p></div>',
+  SVG_LOGS,
+  '<h4>Before you cut</h4>',
+  '<ul><li>Stand on the uphill side of the log on a slope. Logs roll downhill.</li><li>Stand to the side of the cut, feet apart, firm footing, never astride the cut line.</li><li>Look at what is holding the log up and what will move when it is cut. Plan where each piece will go.</li><li>Check the end of the log and any branch stubs for wire, nails and stones.</li></ul>',
+  '<h4>Common situations</h4>',
+  '<ul><li><b>Log lying flat on the ground, no tension:</b> cut from the top, stopping before the chain touches soil. Roll the log with a cant hook or lever to finish. Soil and stones blunt a chain instantly.</li><li><b>Supported at both ends:</b> compression on top. First cut from the top, finish from underneath.</li><li><b>Supported at one end:</b> tension on top. First cut from underneath, finish from the top.</li><li><b>Cutting from underneath:</b> you are using the top of the bar, so expect push-back. Hold firm, keep the saw close to your body, left arm straight.</li><li><b>Larger than your bar length:</b> needs a multi-cut technique. Get supervision.</li><li><b>Logs in a pile:</b> do not cut into a stack. Take logs off one at a time onto a safe, level area.</li><li><b>Firewood and small material:</b> use a saw horse at around waist height. Never hold small pieces with your hand or foot.</li></ul>',
+  '<div class="callout danger"><strong>Walk away from</strong><p>Spring poles (stems bent under heavy side load), root plates, windblown trees, and anything where you cannot work out the forces. They can release with lethal force. Get a competent operator.</p></div>',
+  '<h4>If the bar gets trapped</h4>',
+  '<p>Stop the engine. Do not yank or twist the saw. Use a wedge or lever to open the cut, or lift the log, then remove the saw. Never try to free it with the engine running.</p>'
+  ].join("") },
+
+{ id: "m9", title: "Ground work", sum: "Working on the ground, brash, low cuts and limbing basics",
+  body: [
+  '<p>Ground work means all chainsaw work done standing on the ground, as opposed to climbing or working from a platform. For a novice that is mostly cross-cutting, clearing small material and tidying cut timber.</p>',
+  '<h4>Working at ground level</h4>',
+  '<ul><li>Clear brash from your feet and your escape route before you start, and keep clearing as you go.</li><li>Work at a comfortable height: bend your knees and keep your back straight rather than stooping. Use bucking spikes to take the weight.</li><li>Low cuts near the ground risk the chain hitting soil and stones, and the bar nose touching unseen objects. Look before you cut.</li><li>Brash piles can hide holes, wire, wildlife and people\'s belongings. Check them.</li><li>Keep fuel cans and spare kit at the edge of the work area, not underfoot.</li></ul>',
+  '<h4>Removing branches (snedding / limbing): an overview only</h4>',
+  '<p>Snedding is part of the felling course, not the maintenance and cross-cutting course. You may see it done; do not do it until trained. The principles are:</p>',
+  '<ul><li>Work from the left side of the stem where possible, so the stem is between you and the saw.</li><li>Let the saw rest on the stem to take its weight.</li><li>Branches the stem is resting on are under load. Cut them last, and read each one for tension.</li><li>Keep the bar nose clear of other branches: snedding is where kickback happens most.</li><li>Never stand on the downhill side of a stem.</li></ul>',
+  '<div class="callout warn"><strong>Stumps and roots</strong><p>Do not try to cut stumps flush with the ground or cut into roots. Soil ruins the chain and the bar nose is in contact with hidden obstructions. Use a stump grinder or leave a safe height.</p></div>'
+  ].join("") },
+
+{ id: "m10", title: "Maintenance and sharpening", sum: "Daily care, the chain, bar, sprocket and filter",
+  body: [
+  '<p>Under PUWER your employer must keep the saw in safe working order, and you play a big part in that. A sharp chain and clean saw is safer, cuts faster and vibrates less.</p>',
+  '<div class="callout danger"><strong>Before any maintenance</strong><p>Engine off, chain brake on, gloves on. Remove the spark plug cap for any work near the chain or clutch. Let the muffler cool.</p></div>',
+  '<h4>Schedule</h4>',
+  '<div class="table-wrap"><table><thead><tr><th>When</th><th>What</th></tr></thead><tbody>',
+  '<tr><td><b>Before each use</b></td><td>All pre-use checks (Module 5): brake, lockout, stop, catcher, tension, sharpness, oil flow, idle, leaks.</td></tr>',
+  '<tr><td><b>Each refuel</b></td><td>Fill bar oil. Check chain tension and sharpness. Touch up the chain with a few strokes per cutter.</td></tr>',
+  '<tr><td><b>End of day</b></td><td>Clean the saw. Remove the sprocket cover; clean the brake area, bar groove and oil inlet holes. Clean or swap the air filter. Turn the bar over to even out wear. Check sprocket and chain catcher. Store with the scabbard on.</td></tr>',
+  '<tr><td><b>Weekly</b></td><td>Deburr bar rails with a flat file; check the rails are square. Grease the nose sprocket if the bar has a grease hole. Check the spark plug, AV mounts, cooling fins and starter cord. Check the spark arrestor.</td></tr>',
+  '<tr><td><b>As needed</b></td><td>Replace the drive sprocket when worn; a common rule is one sprocket for every two chains. Replace the chain when cutters reach the wear mark.</td></tr>',
+  '<tr><td><b>Dealer service</b></td><td>At least yearly, or as the manual says: chain brake band, clutch, carburettor, fuel filter. Do not adjust what you are not trained to adjust.</td></tr>',
+  '</tbody></table></div>',
+  '<h4>When does the chain need sharpening?</h4>',
+  '<ul><li>It makes fine dust instead of chips.</li><li>You have to press down to make it cut.</li><li>It pulls to one side or the cut is crooked.</li><li>It smokes or the saw bounces in the cut.</li><li>Straight away after hitting soil, stones or metal.</li></ul>',
+  '<h4>Filing the chain</h4>',
+  '<ol><li>Clamp the bar in a vice or use a stump vice. Brake on, engine off.</li><li>Use the correct round file for your chain pitch (see the table in Tools), ideally in a STIHL filing guide or 2-in-1 file holder.</li><li>Hold the file at the angle marked on the guide, usually 30° for standard chain, level with the top plate.</li><li>File from the inside of the cutter to the outside, pressure on the forward stroke only.</li><li>Give every cutter the same number of strokes so all cutters stay the same length. Do one side, then the other.</li><li>Check the depth gauges with a gauge tool every few sharpenings and file them down to the correct setting with a flat file. Round off the front.</li></ol>',
+  '<p>If cutters are badly damaged or very uneven, get the chain ground by a dealer. Never run a chain with cracked or loose parts.</p>'
+  ].join("") },
+
+{ id: "m11", title: "Your health", sum: "Noise, vibration, lifting, fatigue",
+  body: [
+  '<h4>Noise</h4>',
+  '<p>A petrol chainsaw runs at around 100–110 dB(A). At those levels your daily noise dose can pass the upper action value of 85 dB(A) within minutes. Hearing damage is permanent and painless. Wear ear defenders whenever the saw is running, including when someone else is cutting near you.</p>',
+  '<h4>Hand-arm vibration (HAVS)</h4>',
+  '<p>Long periods on a vibrating tool damage the nerves and blood vessels in your hands and fingers. Signs are tingling, numbness, fingers going white in the cold, and losing grip strength. Report any of these early.</p>',
+  '<ul><li>Use the vibration calculator in Tools with the figure from your saw\'s manual.</li><li>Keep the chain sharp and the AV mounts in good order. A blunt chain shakes more.</li><li>Keep your hands warm and dry. Cold makes vibration damage worse.</li><li>Grip firmly enough to control the saw but no harder. Take regular breaks.</li><li>Your employer must provide health surveillance if your exposure is likely to reach the action value.</li></ul>',
+  '<h4>Manual handling</h4>',
+  '<ul><li>Cut logs to a size you can lift comfortably. Roll or lever rather than lift where you can.</li><li>Use cant hooks, log tongs and lifting aids.</li><li>Lift with your knees bent and back straight. Get help with heavy pieces.</li></ul>',
+  '<h4>Fatigue, heat and cold</h4>',
+  '<p>Take breaks, drink water, eat properly and stop when tired. Most chainsaw accidents happen when people are tired or rushing at the end of the day.</p>'
+  ].join("") },
+
+{ id: "m12", title: "Emergencies and reporting", sum: "Bleeding, calling for help, RIDDOR",
+  body: [
+  '<div class="callout danger"><strong>Severe bleeding from a chainsaw cut</strong><ol><li>Stop the saw. Make the scene safe.</li><li>Call 999 (or 112). Give the exact location from your emergency plan.</li><li>Apply firm, direct pressure to the wound with the large wound dressing. Keep pressing.</li><li>If bleeding from a limb is life-threatening and not controlled by pressure, apply a tourniquet if you are trained to.</li><li>Lie the casualty down, keep them warm, and stay with them.</li><li>Send someone to meet the ambulance at the access point.</li></ol></div>',
+  '<h4>Other emergencies</h4>',
+  '<ul><li><b>Fire:</b> stop the engine, move fuel away, use the extinguisher if safe, call 999.</li><li><b>Fuel in the eyes or on skin:</b> rinse with clean water for at least 10 minutes. Take off soaked clothing.</li><li><b>Crush by rolling timber:</b> do not move the casualty unless they are in further danger. Call 999.</li></ul>',
+  '<h4>After an incident</h4>',
+  '<ul><li>Report every accident and near miss to your supervisor, however small. Near misses show where the next accident will happen.</li><li>The employer records it in the accident book.</li><li>Under RIDDOR the employer must report certain incidents to HSE: deaths, specified injuries such as amputations and most fractures, injuries that keep someone off normal work for more than 7 days (report within 15 days), and some dangerous occurrences.</li><li>Do not repair or move a saw involved in a serious incident until told you can.</li></ul>'
+  ].join("") }
+];
+
+/* ===================================================================
+   Daily checklist
+   =================================================================== */
+var CHECKS = [
+{ group: "You and your PPE", items: [
+  ["ppe-helmet", "Helmet, visor and ear defenders", "Helmet in date, no cracks", true],
+  ["ppe-trousers", "Chainsaw trousers or chaps", "No cuts, no pulled fibres", true],
+  ["ppe-boots", "Chainsaw boots", "Cut-protective, steel toecap, good soles", true],
+  ["ppe-gloves", "Chainsaw gloves", "", false],
+  ["ppe-kit", "Personal first aid kit on you", "With a large wound dressing", true],
+  ["ppe-fit", "Fit to work", "Not tired, unwell, or affected by alcohol, drugs or medication", true]
+]},
+{ group: "The saw (engine off)", items: [
+  ["saw-brake", "Chain brake lever undamaged and moves freely", "", true],
+  ["saw-lockout", "Throttle trigger and lockout work and return to idle", "", true],
+  ["saw-stop", "Master control lever / stop switch works", "", true],
+  ["saw-catcher", "Chain catcher present and undamaged", "", true],
+  ["saw-guard", "Rear hand guard intact", "", true],
+  ["saw-chain", "Chain sharp, undamaged, fitted the right way round", "", false],
+  ["saw-tension", "Chain tension correct", "Snug on the underside, pulls round by hand", true],
+  ["saw-bar", "Bar rails not worn or burred; nose sprocket turns", "", false],
+  ["saw-leaks", "Caps closed, no fuel or oil leaks", "", true],
+  ["saw-av", "AV mounts, muffler and spark arrestor secure", "", false],
+  ["saw-handles", "Handles clean and dry", "", false]
+]},
+{ group: "The saw (running)", items: [
+  ["run-brake", "Chain brake test: chain does not move", "Brake on, full throttle for no more than 3 s", true],
+  ["run-idle", "Chain does not turn at idle", "", true],
+  ["run-oil", "Bar oil flows", "Oil line on a light surface when revved", true]
+]},
+{ group: "The site", items: [
+  ["site-plan", "Emergency plan set", "Location, signal, first aider, access", true],
+  ["site-alone", "Not working alone (or check-in set up)", "", true],
+  ["site-zone", "Nobody within 5 m; signs on paths", "", true],
+  ["site-ground", "Footing and escape route clear", "", false],
+  ["site-hazards", "No overhead lines, spring poles or windblow", "Stop if you find any", true],
+  ["site-weather", "Weather and light fit to work", "", false]
+]}
+];
+
+/* ===================================================================
+   Quiz
+   =================================================================== */
+var QUIZ = [
+["Where on the guide bar is the kickback zone?", ["The underside, near the saw body", "The upper quarter of the bar nose", "The top edge, near the saw body", "Anywhere on the bottom edge"], 1, "Contact between the upper quarter of the nose and wood throws the saw up and back towards your face."],
+["How do you test the chain brake before work?", ["Pull the chain by hand with the engine off", "Engine idling, engage the brake, open the throttle fully for no more than 3 seconds: the chain must not move", "Rev the saw and touch the bar on the ground", "Look at the brake band"], 1, "This is the STIHL test. If the chain moves, the saw is out of use."],
+["How much STIHL two-stroke oil goes into 5 litres of petrol at 1:50?", ["50 ml", "100 ml", "200 ml", "250 ml"], 1, "1:50 is 20 ml per litre. 5 × 20 = 100 ml."],
+["After refuelling, how far should you move before starting the saw?", ["No need to move", "At least 1 m", "At least 3 m", "At least 10 m"], 2, "Fuel vapour and spills can ignite. Move at least 3 m away."],
+["Which is a safe way to start a chainsaw?", ["Drop starting: throw the saw down while pulling the cord", "On the ground, chain brake on, right foot in the rear handle, left hand on the front handle", "Holding it at waist height with one hand", "On the tailgate of a vehicle"], 1, "Drop starting gives you no control of the bar. Start on the ground or with the rear handle between your knees."],
+["A log is supported at both ends and sags in the middle. Which side is in compression?", ["The top", "The bottom", "Neither", "Both ends"], 0, "Sagging squeezes the top. Cut the top (compression) first, a third through, then finish from underneath."],
+["A log is supported at one end and overhangs. Where should the first cut be?", ["From the top", "From underneath", "From the side", "Either; it makes no difference"], 1, "The underside of an overhanging log is in compression. Relieve it from underneath first, then finish from the top."],
+["Cutting with the top of the bar, the chain is pinched. What happens?", ["Pull-in: the saw is pulled away from you", "Push-back: the saw is driven back towards you", "Nothing", "The chain brake applies by itself"], 1, "The chain on top of the bar runs towards you, so a pinch drives the saw back at you."],
+["Your chainsaw trousers have been cut and fibres pulled out. What do you do?", ["Stitch the hole closed", "Patch with tape", "Replace them", "Carry on; they still work"], 2, "Once fibres are pulled the protection at that point is gone. Replace, do not repair."],
+["Which standard covers chainsaw leg protection?", ["EN 397", "EN 352", "EN ISO 11393-2", "EN 166"], 2, "EN 397 is helmets, EN 352 hearing protection, EN 166 eye protection."],
+["At what daily noise level must hearing protection be worn?", ["70 dB(A)", "80 dB(A)", "85 dB(A)", "95 dB(A)"], 2, "85 dB(A) is the upper exposure action value. A petrol saw runs at around 100–110 dB(A)."],
+["What is the daily exposure action value (EAV) for hand-arm vibration?", ["1.0 m/s² A(8)", "2.5 m/s² A(8)", "5.0 m/s² A(8)", "10 m/s² A(8)"], 1, "2.5 m/s² is the action value; 5.0 m/s² is the limit that must not be exceeded."],
+["Which regulations require you to be trained to use the chainsaw?", ["RIDDOR 2013", "PUWER 1998", "Manual Handling Operations Regulations 1992", "First-Aid Regulations 1981"], 1, "PUWER regulation 9 requires adequate training for anyone using work equipment."],
+["Who pays for PPE you need at work?", ["You do", "Split 50/50", "Your employer, free of charge", "The training provider"], 2, "The PPE at Work Regulations require employers to provide it free."],
+["During cross-cutting, how far should other people stay away?", ["1 m", "At least 5 m", "Two tree lengths", "No distance needed"], 1, "5 m for cross-cutting. Two tree lengths applies to felling."],
+["What is the correct tension for a cold chain?", ["As tight as possible", "Hanging loose under the bar", "Snug against the underside of the bar but still pulled round easily by hand", "Tight enough that it will not move by hand"], 2, "Too loose and it can come off; too tight and it wears the bar and clutch."],
+["The saw is making fine dust instead of chips. What does that tell you?", ["Chain needs oil", "Chain is blunt", "Fuel mix is wrong", "Wood is too dry"], 1, "A sharp chain throws chips. Dust means it is time to file."],
+["The chain turns while the engine is idling. What do you do?", ["Carry on, it is normal", "Hold the brake on while you walk", "Stop: do not use the saw until the idle or clutch is fixed", "Use it only for small cuts"], 2, "A chain moving at idle can cut you while you are moving or setting down the saw."],
+["You need to walk 20 m to the next log. How should you carry the saw?", ["Engine running, brake off", "Engine running, on your shoulder", "Engine off, at your side, bar pointing behind you", "Engine off, bar pointing forward"], 2, "For more than a few steps, stop the engine. Bar to the rear so a trip does not put the bar in front of you."],
+["What should you use for bar and chain lubrication?", ["Waste engine oil", "Chain oil, ideally biodegradable", "Cooking oil", "Two-stroke oil"], 1, "Waste oil damages the pump and contains harmful substances."],
+["Under RIDDOR, an injury that keeps a worker off normal duties for more than 7 days must be reported within…", ["24 hours", "7 days", "15 days", "It does not need reporting"], 2, "Over-7-day injuries must be reported to HSE within 15 days of the incident."],
+["Which of these is novice work?", ["Freeing a windblown tree", "Cutting a spring pole", "Cross-cutting a log lying flat on the ground", "Felling a small tree"], 2, "Windblow, spring poles and felling all need further training and experience."]
+];
+
+/* ===================================================================
+   Law & standards
+   =================================================================== */
+var LAW = [
+["Health and Safety at Work etc. Act 1974", "The umbrella law. Employers must keep you safe so far as is reasonably practicable. You must take reasonable care of yourself and others, cooperate, and not interfere with safety equipment."],
+["Management of Health and Safety at Work Regulations 1999", "Employers must assess risks (written down if 5 or more employees), plan emergencies, provide health surveillance where needed, and take extra care with under-18s."],
+["Provision and Use of Work Equipment Regulations 1998 (PUWER)", "The saw must be suitable, maintained in safe condition, with working guards and stop controls. Users must be trained. The Approved Code of Practice expects chainsaw operators to hold a certificate of competence unless training under supervision."],
+["Personal Protective Equipment at Work Regulations 1992 (amended 2022)", "Employers must provide suitable PPE free of charge, maintain and replace it, and train you to use it. Since April 2022 this also covers limb (b) workers."],
+["Control of Noise at Work Regulations 2005", "Action values 80 and 85 dB(A), limit 87 dB(A). Above 85 dB(A) hearing protection is mandatory and the area is a hearing protection zone."],
+["Control of Vibration at Work Regulations 2005", "Hand-arm vibration action value 2.5 m/s² A(8), limit 5.0 m/s² A(8). Employers must reduce exposure and provide health surveillance where needed."],
+["Control of Substances Hazardous to Health Regulations 2002 (COSHH)", "Covers petrol, exhaust, bar oil and wood dust. Assess and control exposure."],
+["Dangerous Substances and Explosive Atmospheres Regulations 2002 (DSEAR)", "Safe storage and handling of petrol: approved containers, ventilation, no ignition sources."],
+["Manual Handling Operations Regulations 1992", "Avoid hazardous lifting where possible; assess and reduce the risk of what remains."],
+["Health and Safety (First-Aid) Regulations 1981", "Adequate first aid provision. HSE guidance expects chainsaw operators to carry a personal first aid kit including a large wound dressing."],
+["RIDDOR 2013", "Reporting of deaths, specified injuries, over-7-day injuries, some occupational diseases (including HAVS) and dangerous occurrences to HSE."],
+["Supply of Machinery (Safety) Regulations 2008", "New machines must be UKCA or CE marked, with a declaration of conformity and instructions."],
+["Wildlife and Countryside Act 1981; Conservation of Habitats and Species Regulations 2017", "It is an offence to damage active bird nests or disturb bats and their roosts. Check before cutting into brash, ivy or hollow timber."],
+["Environmental Protection Act 1990", "Duty of care for waste: old fuel, oil and containers go through a licensed route."],
+["Forestry Act 1967 (England and Wales); Forestry and Land Management (Scotland) Act 2018", "Felling growing trees usually needs a felling licence. Not needed for cross-cutting timber already felled, but check before any felling."]
+];
+
+var GUIDANCE = [
+["HSE INDG317", "Chainsaws at work. The core HSE leaflet for anyone using a chainsaw."],
+["FISA 301", "Using petrol-driven chainsaws. The Forest Industry Safety Accord guide that replaced AFAG 301."],
+["HSE L22", "PUWER Approved Code of Practice and guidance."],
+["HSE GS6", "Avoiding danger from overhead power lines."],
+["STIHL instruction manual", "The safety precautions and maintenance chart for your exact model."]
+];
+
+var FILES = [
+["1/4\" P (PM3)", "3.2 mm", "0.45 mm"],
+["1/4\"", "4.0 mm", "0.65 mm"],
+["3/8\" P (Picco)", "4.0 mm", "0.65 mm"],
+[".325\"", "4.8 mm", "0.65 mm"],
+["3/8\"", "5.2 mm", "0.65 mm"],
+[".404\"", "5.5 mm", "0.80 mm"]
+];
+
+/* ===================================================================
+   Views
+   =================================================================== */
+var view = document.getElementById("view");
+
+function checkSummary() {
+  var total = 0, done = 0, faults = 0, critFaults = 0;
+  CHECKS.forEach(function (g) {
+    g.items.forEach(function (it) {
+      total++;
+      var v = state.checks.items[it[0]];
+      if (v) done++;
+      if (v === "fault") { faults++; if (it[3]) critFaults++; }
+    });
+  });
+  var cls, word, msg;
+  if (critFaults) { cls = "danger"; word = "Do not use"; msg = critFaults + " safety-critical fault" + (critFaults > 1 ? "s" : "") + ". Tag the saw out of use and report it."; }
+  else if (done < total) { cls = "warn"; word = "Not finished"; msg = (total - done) + " of " + total + " checks still to do today."; }
+  else if (faults) { cls = "warn"; word = "Report faults"; msg = faults + " minor fault" + (faults > 1 ? "s" : "") + ". Tell your supervisor before starting."; }
+  else { cls = "ok"; word = "Ready to work"; msg = "All " + total + " checks passed today."; }
+  return { total: total, done: done, faults: faults, critFaults: critFaults, cls: cls, word: word, msg: msg };
+}
+
+function renderHome() {
+  var readCount = MODULES.filter(function (m) { return state.read[m.id]; }).length;
+  var cs = checkSummary();
+  view.innerHTML =
+  '<section class="hero">' +
+    '<p class="eyebrow">Maintenance · Cross-cutting · Ground work</p>' +
+    '<h1>Check it. Wear it. Read the wood.</h1>' +
+    '<p class="lead">A pocket guide for people new to chainsaws: the PPE, the law, the daily checks, and how to run, maintain and cross-cut with a STIHL petrol saw.</p>' +
+  '</section>' +
+  '<div class="stats">' +
+    '<div class="stat"><b>' + readCount + '/' + MODULES.length + '</b><span>Modules read</span></div>' +
+    '<div class="stat"><b>' + cs.done + '/' + cs.total + '</b><span>Today\'s checks</span> <span class="pill ' + cs.cls + '">' + cs.word + '</span></div>' +
+    '<div class="stat"><b>' + (state.quizBest ? state.quizBest + '%' : '–') + '</b><span>Best quiz score (pass 80%)</span></div>' +
+  '</div>' +
+  '<section class="panel">' +
+    '<h2>Before you pull the cord</h2>' +
+    '<ol class="rules">' +
+      '<li><span><b>Be trained.</b> Work only under supervision until you hold a chainsaw maintenance and cross-cutting certificate.</span></li>' +
+      '<li><span><b>Never alone.</b> Someone in earshot who can give first aid and call for help.</span></li>' +
+      '<li><span><b>Full PPE, every time.</b> Helmet, visor, ear defenders, gloves, chainsaw trousers and boots, first aid kit on you.</span></li>' +
+      '<li><span><b>Check the saw.</b> If the chain brake, lockout, stop switch or chain catcher fails, the saw is not used.</span></li>' +
+      '<li><span><b>Mind the nose.</b> Keep the bar tip out of contact. Never cut above shoulder height. Two hands, thumbs wrapped.</span></li>' +
+      '<li><span><b>Read the wood.</b> Find the compression side, cut it first. Walk away from spring poles and windblow.</span></li>' +
+    '</ol>' +
+    '<div class="row"><a class="btn" href="#learn" style="text-decoration:none">Start learning</a><a class="btn ghost" href="#checks" style="text-decoration:none">Do today\'s checks</a></div>' +
+  '</section>' +
+  '<div class="callout warn"><strong>This app is not a qualification</strong><p>It supports, but does not replace, an accredited course (Lantra Awards or City &amp; Guilds NPTC), supervised practice, your employer\'s risk assessment and the STIHL manual for your saw. Not affiliated with STIHL.</p></div>' +
+  '<p class="foot">Based on UK (Great Britain) law and HSE/FISA guidance at the time of writing. Northern Ireland has equivalent regulations enforced by HSENI. Check hse.gov.uk for updates.</p>';
+}
+
+function renderLearn() {
+  var items = MODULES.map(function (m, i) {
+    var done = state.read[m.id];
+    return '<li><a href="#' + m.id + '"><span class="n">' + String(i + 1).padStart(2, "0") + '</span>' +
+      '<span class="t"><b>' + esc(m.title) + '</b><span>' + esc(m.sum) + '</span></span>' +
+      '<span class="pill ' + (done ? 'ok' : 'neutral') + '">' + (done ? 'Read' : 'To read') + '</span></a></li>';
+  }).join("");
+  view.innerHTML =
+    '<div class="hero"><p class="eyebrow">Learn</p><h2>Twelve short modules, in order</h2>' +
+    '<p class="lead">Work through them with your supervisor. Each one ends with a button to mark it read; your progress stays on this device.</p></div>' +
+    '<ol class="modules">' + items + '</ol>';
+}
+
+function renderModule(id) {
+  var i = MODULES.findIndex(function (m) { return m.id === id; });
+  var m = MODULES[i];
+  var prev = MODULES[i - 1], next = MODULES[i + 1];
+  var done = state.read[m.id];
+  view.innerHTML =
+    '<div class="hero"><p class="eyebrow"><a href="#learn">Learn</a> · Module ' + (i + 1) + ' of ' + MODULES.length + '</p>' +
+    '<h2>' + esc(m.title) + '</h2><p class="lead">' + esc(m.sum) + '</p></div>' +
+    '<article class="panel prose">' + m.body + '</article>' +
+    '<div class="row"><button class="btn" id="mark" type="button">' + (done ? 'Read on ' + esc(done) + ' · mark unread' : 'Mark as read and understood') + '</button></div>' +
+    '<nav class="module-nav">' +
+      (prev ? '<a href="#' + prev.id + '">← ' + esc(prev.title) + '</a>' : '<span></span>') +
+      (next ? '<a href="#' + next.id + '">' + esc(next.title) + ' →</a>' : '<a href="#quiz">Take the quiz →</a>') +
+    '</nav>';
+  document.getElementById("mark").addEventListener("click", function () {
+    if (state.read[m.id]) delete state.read[m.id]; else state.read[m.id] = today();
+    save(); renderModule(id);
+  });
+}
+
+function renderChecks() {
+  var cs = checkSummary();
+  var groups = CHECKS.map(function (g) {
+    var lis = g.items.map(function (it) {
+      var v = state.checks.items[it[0]];
+      return '<li><span class="q"><span>' + esc(it[1]) + (it[3] ? ' <span class="crit">Critical</span>' : '') + '</span>' +
+        (it[2] ? '<small>' + esc(it[2]) + '</small>' : '') + '</span>' +
+        '<span class="seg" role="group" aria-label="' + esc(it[1]) + '">' +
+          '<button type="button" class="ok" data-k="' + it[0] + '" data-v="ok" aria-pressed="' + (v === "ok") + '">OK</button>' +
+          '<button type="button" class="bad" data-k="' + it[0] + '" data-v="fault" aria-pressed="' + (v === "fault") + '">Fault</button>' +
+        '</span></li>';
+    }).join("");
+    return '<section class="panel"><h3>' + esc(g.group) + '</h3><ul class="checklist">' + lis + '</ul></section>';
+  }).join("");
+  view.innerHTML =
+    '<div class="hero"><p class="eyebrow">Checks · ' + new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + '</p>' +
+    '<h2>Daily pre-use checks</h2><p class="lead">Do these at the start of every day, and again after refuelling or any knock to the saw. The list resets each day.</p></div>' +
+    '<div class="verdict ' + cs.cls + '" aria-live="polite"><b>' + cs.word + '</b><span>' + cs.msg + '</span></div>' +
+    groups +
+    '<div class="row"><button class="btn ghost" type="button" id="reset">Clear today\'s checks</button></div>';
+  view.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
+      if (state.checks.items[k] === v) delete state.checks.items[k]; else state.checks.items[k] = v;
+      save();
+      var y = window.scrollY; renderChecks(); window.scrollTo(0, y);
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    state.checks = { date: today(), items: {} }; save(); renderChecks();
+  });
+}
+
+function fmtHM(h) {
+  if (!isFinite(h)) return "No limit";
+  if (h >= 24) return "Over 24 h";
+  var m = Math.round(h * 60);
+  return Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") + " min";
+}
+
+function renderTools() {
+  var fileRows = FILES.map(function (f) { return '<tr><td>' + f[0] + '</td><td class="num">' + f[1] + '</td><td class="num">' + f[2] + '</td></tr>'; }).join("");
+  view.innerHTML =
+    '<div class="hero"><p class="eyebrow">Tools</p><h2>Calculators and quick reference</h2></div>' +
+    '<div class="tool-grid">' +
+    '<section class="panel"><h3>Fuel mix (1:50)</h3>' +
+      '<p class="muted">For STIHL HP-series two-stroke oil. Check the oil container for the ratio if you use another brand.</p>' +
+      '<div class="fields"><div class="field"><label for="fuel-l">Petrol (litres)</label><input id="fuel-l" type="number" min="0" step="0.5" value="5" inputmode="decimal"></div></div>' +
+      '<div class="readout" id="fuel-out"></div></section>' +
+    '<section class="panel"><h3>Vibration exposure</h3>' +
+      '<p>Enter the vibration value from the specifications in your saw\'s manual (use the higher of the front and rear handle figures) and your trigger time: the time the saw is actually running in your hands, not time on site.</p>' +
+      '<div class="fields">' +
+        '<div class="field"><label for="vib-a">Vibration (m/s²)</label><input id="vib-a" type="number" min="0.1" step="0.1" value="3.5" inputmode="decimal"></div>' +
+        '<div class="field"><label for="vib-t">Trigger time today (hours)</label><input id="vib-t" type="number" min="0" step="0.25" value="2" inputmode="decimal"></div>' +
+      '</div>' +
+      '<div class="readout" id="vib-out"></div>' +
+      '<div id="vib-verdict"></div>' +
+      '<p class="foot">Uses the HSE exposure points method: points = 2 × a² × hours. 100 points is the action value (2.5 m/s² A(8)); 400 points is the limit (5.0 m/s² A(8)). Declared figures can understate real use with a blunt chain or worn mounts.</p></section>' +
+    '<section class="panel"><h3>Chain file sizes</h3>' +
+      '<p>Pitch is stamped on the drive links or depth gauges and printed on the chain box. Typical STIHL values below; check your chain\'s packaging or the manual.</p>' +
+      '<div class="table-wrap"><table><thead><tr><th>Chain pitch</th><th class="num">Round file</th><th class="num">Depth gauge</th></tr></thead><tbody>' + fileRows + '</tbody></table></div>' +
+      '<p class="foot">Standard filing angle 30° on the top plate, file held level. Ripping chain is different.</p></section>' +
+    '<section class="panel"><h3>Noise: how long until 85 dB(A)?</h3>' +
+      '<p>Your daily dose doubles for every 3 dB. Without hearing protection, these levels reach the upper action value in:</p>' +
+      '<div class="table-wrap"><table><thead><tr><th>Sound level</th><th class="num">Time to reach 85 dB(A) daily dose</th></tr></thead><tbody>' +
+      [94, 100, 103, 106, 109].map(function (db) { return '<tr><td class="num">' + db + ' dB(A)</td><td class="num">' + fmtHM(8 / Math.pow(2, (db - 85) / 3)) + '</td></tr>'; }).join("") +
+      '</tbody></table></div><p class="foot">A petrol chainsaw is typically 100–110 dB(A) at the operator\'s ear. Wear ear defenders whenever it is running.</p></section>' +
+    '</div>';
+
+  function fuel() {
+    var l = parseFloat(document.getElementById("fuel-l").value) || 0;
+    document.getElementById("fuel-out").innerHTML =
+      '<div><b>' + Math.round(l * 20) + ' ml</b><span>Two-stroke oil</span></div>' +
+      '<div><b>' + (l + l / 50).toFixed(2) + ' L</b><span>Total mix</span></div>';
+  }
+  function vib() {
+    var a = parseFloat(document.getElementById("vib-a").value) || 0;
+    var t = parseFloat(document.getElementById("vib-t").value) || 0;
+    var pts = Math.round(2 * a * a * t);
+    var a8 = a * Math.sqrt(t / 8);
+    var tE = a > 0 ? 8 * Math.pow(2.5 / a, 2) : Infinity;
+    var tL = a > 0 ? 8 * Math.pow(5 / a, 2) : Infinity;
+    document.getElementById("vib-out").innerHTML =
+      '<div><b>' + pts + '</b><span>Exposure points today</span></div>' +
+      '<div><b>' + a8.toFixed(2) + '</b><span>A(8), m/s²</span></div>' +
+      '<div><b>' + fmtHM(tE) + '</b><span>Trigger time to action value</span></div>' +
+      '<div><b>' + fmtHM(tL) + '</b><span>Trigger time to limit</span></div>';
+    var v = pts >= 400 ? ['danger', 'Over the limit', 'Stop using vibrating tools today. Exposure above the limit value is not allowed.']
+      : pts >= 100 ? ['warn', 'Above the action value', 'Your employer must reduce exposure as far as reasonably practicable and provide health surveillance.']
+      : ['ok', 'Below the action value', 'Keep the chain sharp and take breaks to keep it that way.'];
+    document.getElementById("vib-verdict").innerHTML = '<div class="callout ' + v[0] + '"><strong>' + v[1] + '</strong><p>' + v[2] + '</p></div>';
+  }
+  ["fuel-l"].forEach(function (id) { document.getElementById(id).addEventListener("input", fuel); });
+  ["vib-a", "vib-t"].forEach(function (id) { document.getElementById(id).addEventListener("input", vib); });
+  fuel(); vib();
+}
+
+var quizAnswers = {};
+function renderQuiz() {
+  var answered = Object.keys(quizAnswers).length;
+  var right = Object.keys(quizAnswers).filter(function (k) { return quizAnswers[k] === QUIZ[k][2]; }).length;
+  var pct = Math.round(right / QUIZ.length * 100);
+  var finished = answered === QUIZ.length;
+  if (finished && pct > state.quizBest) { state.quizBest = pct; save(); }
+  var cards = QUIZ.map(function (q, i) {
+    var a = quizAnswers[i];
+    var has = a !== undefined;
+    var opts = q[1].map(function (o, j) {
+      var cls = has ? (j === q[2] ? ' right' : (j === a ? ' wrong' : '')) : '';
+      return '<button type="button" class="opt' + cls + '" data-q="' + i + '" data-a="' + j + '"' + (has ? ' disabled' : '') + '>' + esc(o) + '</button>';
+    }).join("");
+    return '<section class="panel q-card"><p class="eyebrow">Question ' + (i + 1) + ' of ' + QUIZ.length + '</p><h4>' + esc(q[0]) + '</h4>' +
+      '<div class="opts">' + opts + '</div>' +
+      (has ? '<p class="why"><b>' + (a === q[2] ? 'Correct.' : 'Not quite.') + '</b> ' + esc(q[3]) + '</p>' : '') + '</section>';
+  }).join("");
+  var verdict = finished
+    ? (pct >= 80 ? '<div class="callout ok"><strong>Passed: ' + pct + '%</strong><p>Good. Go over any you missed with your supervisor.</p></div>'
+                 : '<div class="callout danger"><strong>Not yet: ' + pct + '%</strong><p>The pass mark is 80%. Re-read the modules for the questions you missed and try again.</p></div>')
+    : '';
+  view.innerHTML =
+    '<div class="hero"><p class="eyebrow">Quiz</p><h2>Knowledge check</h2>' +
+    '<p class="lead">' + QUIZ.length + ' questions from the modules. Each answer is marked straight away. Pass mark 80%.</p></div>' +
+    '<section class="panel"><div class="row" style="justify-content:space-between"><b>' + right + ' correct of ' + answered + ' answered</b>' +
+    '<span class="pill neutral">Best: ' + (state.quizBest ? state.quizBest + '%' : '–') + '</span></div>' +
+    '<div class="scorebar" aria-hidden="true"><i style="width:' + Math.round(answered / QUIZ.length * 100) + '%"></i></div></section>' +
+    verdict + cards +
+    '<div class="row"><button class="btn ghost" type="button" id="retry">Start again</button></div>';
+  view.querySelectorAll("button.opt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      quizAnswers[b.getAttribute("data-q")] = Number(b.getAttribute("data-a"));
+      var y = window.scrollY; renderQuiz(); window.scrollTo(0, y);
+    });
+  });
+  document.getElementById("retry").addEventListener("click", function () { quizAnswers = {}; renderQuiz(); window.scrollTo(0, 0); });
+}
+
+function renderLaw() {
+  var rows = LAW.map(function (l) { return '<tr><td><b>' + esc(l[0]) + '</b></td><td>' + esc(l[1]) + '</td></tr>'; }).join("");
+  var g = GUIDANCE.map(function (l) { return '<tr><td><b>' + esc(l[0]) + '</b></td><td>' + esc(l[1]) + '</td></tr>'; }).join("");
+  view.innerHTML =
+    '<div class="hero"><p class="eyebrow">Law</p><h2>The law that applies to you</h2>' +
+    '<p class="lead">UK (Great Britain) legislation for chainsaw maintenance, cross-cutting and ground work, in plain English. Your employer\'s duties come first, but several duties are yours personally.</p></div>' +
+    '<section class="panel"><h3>Your own duties as a worker</h3><ul class="prose" style="padding-left:1.3em;margin:0">' +
+      '<li>Take reasonable care of your own safety and that of anyone affected by your work.</li>' +
+      '<li>Use the saw and PPE in line with your training and instructions.</li>' +
+      '<li>Never interfere with or misuse safety devices.</li>' +
+      '<li>Report dangers, defects and shortcomings in safety arrangements to your employer.</li>' +
+      '<li>Self-employed? Most of the employer duties below apply to you as well.</li>' +
+    '</ul></section>' +
+    '<section class="panel"><h3>Legislation</h3><div class="table-wrap"><table><thead><tr><th>Law</th><th>What it means on the ground</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
+    '<section class="panel"><h3>Key guidance</h3><div class="table-wrap"><table><thead><tr><th>Document</th><th>What it is</th></tr></thead><tbody>' + g + '</tbody></table></div>' +
+    '<p>Free from <a href="https://www.hse.gov.uk/treework/" target="_blank" rel="noopener">hse.gov.uk/treework</a> and <a href="https://www.ukfisa.com/" target="_blank" rel="noopener">ukfisa.com</a>.</p></section>' +
+    '<p class="foot">This is a summary, not legal advice. Laws are updated; check hse.gov.uk and legislation.gov.uk for the current versions.</p>';
+}
+
+/* ===================================================================
+   Router (bare hash tokens only)
+   =================================================================== */
+var TABS = ["home", "learn", "checks", "tools", "quiz", "law"];
+function route() {
+  var h = (location.hash || "#home").slice(1);
+  var tab = h;
+  if (MODULES.some(function (m) { return m.id === h; })) { renderModule(h); tab = "learn"; }
+  else if (h === "learn") renderLearn();
+  else if (h === "checks") renderChecks();
+  else if (h === "tools") renderTools();
+  else if (h === "quiz") renderQuiz();
+  else if (h === "law") renderLaw();
+  else { renderHome(); tab = "home"; }
+  document.querySelectorAll("#tabs a").forEach(function (a) {
+    if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
+route();
+})();
+</script>
+</body>
+</html>
