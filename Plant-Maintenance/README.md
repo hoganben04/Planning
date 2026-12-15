@@ -6,7 +6,7 @@ Maintenance tracking for plant, vehicles and small tools. The records live in Sm
 
 | Where | What |
 |---|---|
-| Smartsheet, workspace "L&P Workshop", folder "Plant & Vehicle Maintenance System" | Three registers (plant and machines, vans and vehicles, small tools and equipment), the Maintenance Log and the Service Schedules |
+| Smartsheet, workspace "L&P Workshop", folder "Plant & Vehicle Maintenance System" | Three registers (plant and machines, vans and vehicles, small tools and equipment), the Maintenance Log, the Service Schedules, Job Sheets and the fitter's job-return form |
 | Dropbox | Photos and documents for each maintenance event, linked from the log row |
 | `skill/lp-plant-maintenance/` | The Claude skill: `SKILL.md` (how to log events, photos, readings, due lists) and `reference/columns.json` (sheet and column IDs) |
 | `lp-plant-maintenance.zip` | The same skill zipped, ready to upload to Claude |
@@ -22,6 +22,8 @@ Install the skill in Claude (Settings > Capabilities > Skills > upload the zip),
 - "What's due for service this month?"
 - "When were the brakes last done on the tipper?"
 - "Start tracking the new Stihl saw"
+- "Raise a job: the tipper's nearside brake light is out" (then forward the WhatsApp text Claude gives you to the fitter)
+- "Check for completed jobs" / "What jobs are open?" / "Job report for JOB-0003"
 
 ## How the registers work
 

@@ -1,6 +1,6 @@
 ---
 name: lp-plant-maintenance
-description: Land & Power plant, vehicle and small-tools maintenance system in Smartsheet. Use whenever anyone says a service, repair, inspection, MOT, tyre change, thorough examination (LOLER), calibration, PAT test, defect or breakdown has happened on a machine, van, trailer or tool ("service complete on AB12 CDE", "500 hour service done on the 279D", "log new tyres on the tipper"), gives an hours or mileage reading, sends photos of maintenance work, asks what is due or overdue for service, MOT or LOLER, asks for the service history or service interval of an asset, or wants an asset added to or removed from maintenance tracking.
+description: Land & Power plant, vehicle and small-tools maintenance system in Smartsheet. Use whenever anyone wants to raise, send, chase or close a job sheet for the fitter, reports a defect or breakdown, or says a service, repair, inspection, MOT, tyre change, thorough examination (LOLER), calibration, PAT test, defect or breakdown has happened on a machine, van, trailer or tool ("service complete on AB12 CDE", "500 hour service done on the 279D", "log new tyres on the tipper"), gives an hours or mileage reading, sends photos of maintenance work, asks what is due or overdue for service, MOT or LOLER, asks for the service history or service interval of an asset, or wants an asset added to or removed from maintenance tracking.
 ---
 
 # Land & Power plant and vehicle maintenance
@@ -16,6 +16,8 @@ Maintenance records live in Smartsheet, in the folder "Plant & Vehicle Maintenan
 | 3. Small Tools & Equipment - Maintenance Register | 6864616392183684 | One row per tool; only ticked rows are tracked |
 | 4. Maintenance Log | 8574380595695492 | One row per event (service, repair, inspection...) |
 | 5. Service Schedules (from manuals) | 8396868523609988 | Service intervals and tasks per model |
+| 6. Job Sheets | 2871931914375044 | One row per defect or breakdown job for the fitter |
+| 7. Fitter Job Returns (form) | 5829001865285508 | What the fitter submits from the job link; never edited by hand |
 
 The three registers have identical columns. Column IDs are in `reference/columns.json` next to this file. If a write fails on a column ID, call `get_columns` for the sheet and use the live IDs (columns are matched by title).
 
@@ -66,6 +68,49 @@ Photos go to Dropbox, with a link on the log row.
 - If it is the asset's first upload, also put the asset's folder link in the register's `Photos & records folder`.
 - If the upload fails or Dropbox is not connected, still save the log row, say the photos were not stored, and ask them to add them to the row in Smartsheet.
 - Read what the photos show when it helps the record: an hour meter or odometer reading, a service sticker, an invoice total, an MOT certificate date. Say what you read and from which photo, so it can be checked.
+
+## Job sheets for the fitter
+
+Used when something is broken or has a defect: from a person telling Claude, a failed Asset GO daily check, or the fitter finding it.
+
+### Raising a job ("raise a job: the 279D has a hydraulic leak on the left arm, don't use it")
+
+1. Find the asset exactly as for logging an event.
+2. Add a row to **6. Job Sheets**: `Job` ("<reg or asset ID> - <short fault>"), `Status` "Open", `Priority` (Urgent - off road / High - this week / Normal / Low; ask only if it is unclear whether the machine can still be used), `Date raised`, `Raised by`, `Source` (Claude, or "Asset GO check" if it came from a daily check), `Asset ID`, `Reg / Serial No`, `Asset`, `Category`, `Location`, `Fault reported` (their words, tidied), `Safe to use when reported`, `Assigned to`, `Target date` if given. Read back the `Job No` (JOB-0001 style).
+3. If the machine is unsafe: `Safe to use when reported` "No - quarantined", priority "Urgent - off road", and say plainly it should be kept out of use.
+4. Add the fault to `Open defects` on the asset's register row, with the job number ("JOB-0007: hydraulic leak left arm").
+5. Photos of the fault: store them as for any event (Dropbox, folder `<YYYY-MM-DD> Defect JOB-0007`) and put the folder link in `Fault photos link`.
+
+### Sending it to the fitter
+
+The fitter's link is the job-return form on sheet 7, pre-filled for this job. The form's base URL is `returns.form_url` in `reference/columns.json`; if it is empty, say the form has not been set up yet and give the job details as text only.
+
+Build the link by adding a query string to the form URL, one pair per field, using the sheet 7 column titles exactly, URL-encoded (spaces as `%20`, `&` as `%26`):
+`<form_url>?Job%20No=JOB-0007&Asset=<asset>&Reg%20%2F%20Serial%20No=<reg>&Fault%20reported=<fault>`
+
+Then give the person a message ready to paste into WhatsApp:
+
+> JOB-0007 - P0124 CAT 279D (urgent - off road)
+> Fault: hydraulic leak on the left arm. Machine at Truleigh.
+> Fill this in when done, with photos: <link>
+
+Set the job's `Status` to "Sent to fitter" and `Assigned to` if a fitter was named. Claude cannot send WhatsApp messages; the person forwards the text.
+
+### Processing fitter returns ("check for completed jobs", or a scheduled daily run)
+
+1. Read sheet 7 for rows where `Processed` is not ticked.
+2. For each, find the job in sheet 6 by `Job No`. If there is no match, or the job is already Closed, report it and leave it unprocessed.
+3. Copy `Work carried out`, `Parts used`, `Hours / mileage`, `Labour hours`, `Safe to use after repair`, `Further work needed`, `Fitter name`, `Date completed` onto the job row. Set `Status` to "Completed - to check".
+4. Add a Maintenance Log row: `Event type` "Repair", `Work carried out` from the fitter, `Parts & fluids used`, `Reading`/`Unit`, `Carried out by` the fitter, `Safe to use`, `Defects outstanding` from `Further work needed`, `Follow-up required` ticked if further work is needed, `Logged via` "Smartsheet", `Source ref` the job number. Put the new `Entry No` in the job's `Log entry`.
+5. Update the register row: `Current reading` and `Reading date` if a reading was given; remove this job's line from `Open defects` (leave any others); tick the job's `Register updated`.
+6. The fitter's photos arrive as attachments on the sheet 7 row. Mention how many there are and that they are attached to the return; copy them into the asset's Dropbox folder only if the person asks.
+7. Tick `Processed` on the sheet 7 row.
+8. Report: which jobs came back, what was done, anything still unsafe or needing further work. Jobs stay "Completed - to check" until the person says they are happy; then set `Status` to "Closed".
+
+### Job reports and lists
+
+- **"What jobs are open?"** Sheet 6 where `Status` is not Closed or Cancelled, urgent first, with `Days open`.
+- **"Job report for JOB-0007"**: one page in plain text with the job number, asset, date raised and by whom, fault, safe-to-use status at report, work carried out, parts, reading, labour, fitter, date completed, safe to use after repair, further work, log entry number and photo links. Offer it as a PDF if they want to send it on.
 
 ## Other requests
 

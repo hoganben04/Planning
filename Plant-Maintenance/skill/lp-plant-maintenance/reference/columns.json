@@ -163,5 +163,62 @@
    "Notes": 7861801135673220,
    "Model": 8746556882456452
   }
+ },
+ "jobs": {
+  "id": 2871931914375044,
+  "name": "6. Job Sheets",
+  "permalink": "https://app.smartsheet.com/sheets/j7j4hvc5VXV4Rqh3fr7q3gXRF9WC5QwQfc2W7RM1",
+  "columns": {
+   "Job": 882833815801732,
+   "Job No": 5386433443172228,
+   "Status": 3134633629486980,
+   "Priority": 7638233256857476,
+   "Days open": 239903786700676,
+   "Date raised": 2008733722644356,
+   "Raised by": 6512333350014852,
+   "Source": 4260533536329604,
+   "Asset ID": 8764133163700100,
+   "Reg / Serial No": 179146374025092,
+   "Asset": 4682746001395588,
+   "Category": 2430946187710340,
+   "Location": 6934545815080836,
+   "Fault reported": 1305046280867716,
+   "Safe to use when reported": 5808645908238212,
+   "Assigned to": 3556846094552964,
+   "Target date": 8060445721923460,
+   "Fault photos link": 742096327446404,
+   "Work carried out": 5245695954816900,
+   "Parts used": 2993896141131652,
+   "Hours / mileage": 7497495768502148,
+   "Labour hours": 1867996234289028,
+   "Safe to use after repair": 6371595861659524,
+   "Further work needed": 4119796047974276,
+   "Fitter name": 8623395675344772,
+   "Date completed": 460621350735748,
+   "Log entry": 4964220978106244,
+   "Register updated": 2712421164420996,
+   "Notes": 7216020791791492
+  }
+ },
+ "returns": {
+  "id": 5829001865285508,
+  "name": "7. Fitter Job Returns (form)",
+  "permalink": "https://app.smartsheet.com/sheets/gR7QcMqvPX7mf55gJF8GjFv42fhVgPCg6Jwx9m31",
+  "form_url": "",
+  "columns": {
+   "Job No": 2164860078821252,
+   "Asset": 6668459706191748,
+   "Reg / Serial No": 4416659892506500,
+   "Fault reported": 8920259519876996,
+   "Work carried out": 124166497668996,
+   "Parts used": 4627766125039492,
+   "Hours / mileage": 2375966311354244,
+   "Labour hours": 6879565938724740,
+   "Safe to use after repair": 1250066404511620,
+   "Further work needed": 5753666031882116,
+   "Fitter name": 3501866218196868,
+   "Date completed": 8005465845567364,
+   "Processed": 687116451090308
+  }
  }
 }
