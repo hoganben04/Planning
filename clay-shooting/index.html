@@ -58,8 +58,7 @@ label.c{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)
 <h2 id="ct"></h2><div id="lines"></div>
 <div id="ask"><p id="q"></p><p id="a" hidden></p><button id="show" type="button">Hear the answer</button></div>
 <div class="row bar"><button id="prev" type="button">Previous</button><button id="pp" class="main" type="button">Play</button><button id="next" type="button">Next chapter</button>
-<label class="row" for="rate">Speed <select id="rate"><option value=".85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Quick</option></select></label>
-<label class="row" for="voice">Voice <select id="voice" style="max-width:230px"></select></label></div>
+<label class="row" for="rate">Speed <select id="rate"><option value=".85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Quick</option></select></label></div>
 <p id="msg" class="note" role="status" style="margin-top:14px">It stops at each question so everyone can answer. Tap any line to start from there. Keep the screen on, as locking the phone may stop the voice.</p>
 </div></section>
 
@@ -102,13 +101,8 @@ const C=[
 let ch=0,li=0,on=false,tok=0,ans=false;const S=window.speechSynthesis;
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 $('mins').textContent='About '+Math.ceil(C.flatMap(c=>[...c[1],c[2],c[3]]).join(' ').split(/\s+/).length/140+3)+' minutes, with time for answers';
-// Phones list novelty voices beside the normal ones, so drop those and put the most natural British voices first.
-const JOKE=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|espeak/i;
-const score=v=>(/en[-_]GB/i.test(v.lang)?10:0)+(/premium|enhanced|natural|neural|siri/i.test(v.name+v.voiceURI)?6:0)+(/google/i.test(v.name)?3:0)+(/daniel|kate|serena|martha|arthur|stephanie|jamie|sonia|ryan|libby/i.test(v.name)?2:0);
-const voices=()=>{const e=(S?S.getVoices():[]).filter(v=>/^en/i.test(v.lang)),g=e.filter(v=>!JOKE.test(v.name));return(g.length?g:e).sort((a,b)=>score(b)-score(a))};
-const fill=()=>{const l=voices(),w=$('voice').value||store('clay-voice');$('voice').replaceChildren(...l.map(v=>new Option(v.name,v.voiceURI)));if(l.some(v=>v.voiceURI===w))$('voice').value=w;$('voice').parentNode.hidden=!l.length};
 const say=(t,done)=>{const k=++tok;if(!S||!window.SpeechSynthesisUtterance){fail();return}S.cancel();
- const u=new SpeechSynthesisUtterance(t),b=voices().find(x=>x.voiceURI===$('voice').value)||voices()[0];if(b)u.voice=b;u.lang='en-GB';u.rate=+$('rate').value;
+ const u=new SpeechSynthesisUtterance(t),v=S.getVoices(),b=v.find(x=>/en[-_]GB/i.test(x.lang));if(b)u.voice=b;u.lang='en-GB';u.rate=+$('rate').value;
  let st=false;u.onstart=()=>{st=true};u.onend=()=>{if(k===tok&&done)done()};u.onerror=()=>{if(k===tok)fail()};window._u=u;
  setTimeout(()=>{if(k===tok){S.speak(u);setTimeout(()=>{if(k===tok&&!st&&!S.speaking)fail()},4000)}},60)};
 const fail=()=>{on=false;tok++;draw();$('msg').textContent='The voice isn\'t working here. Open this page in Safari or Chrome and try again, or have a passenger read the lines out.'};
@@ -124,8 +118,6 @@ const go=(i,p)=>{quiet();ch=i;li=0;ans=false;on=p;if(p)step();else draw();const 
 const toggle=()=>{if(on){quiet();draw()}else{on=true;if(li>=C[ch][1].length&&ans)li=0,ans=false;step()}};
 $('play').onclick=()=>go(0,true);$('pp').onclick=toggle;$('prev').onclick=()=>go(ch-1,on);$('next').onclick=()=>go(ch+1,on);
 $('rate').onchange=()=>{if(on)step()};
-$('voice').onchange=()=>{store('clay-voice',$('voice').value);if(on)step();else say('This is how I sound now.')};
-fill();if(S&&S.addEventListener)S.addEventListener('voiceschanged',fill);
 $('chaps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,on)};
 $('lines').onclick=e=>{const p=e.target.closest('p');if(p){quiet();li=+p.dataset.i;ans=false;on=true;step()}};
 $('show').onclick=()=>{if(!ans){quiet();ans=true;li=C[ch][1].length;draw();say(C[ch][3])}else if(ch<C.length-1)go(ch+1,true);else{quiet();$('quiz').scrollIntoView()}};
