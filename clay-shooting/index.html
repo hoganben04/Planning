@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Clay shooting car briefing</title>
+<meta name="claude:search" content="A read-aloud shotgun safety briefing for a family on the way to clay pigeon shooting. A passenger plays or reads seven short chapters, asks each child a question, plays a safe-or-stop quiz, opens and closes a drawn shotgun, and ticks off an arrival checklist. Bright sky, green hills and an orange clay. Also a gun safety lesson or quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@450;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10211b);--ink:light-dark(#12261e,#f2f7f0);--soft:light-dark(#e2f1fa,#1b332b);--clay:#ff6b2c;--dark:#12261e;--line:light-dark(#12261e33,#f2f7f044)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;max-width:13em}h2{font-size:clamp(30px,4.5vw,42px);line-height:1.08;font-weight:800}h3{font-size:21px;line-height:1.2}
+p,li{max-width:66ch}
+button,select{font:600 17px/1.2 Archivo,Arial,sans-serif;min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+select{background:#fff;color:#12261e}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1478c8;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.main{background:var(--dark);color:#fff;border-color:var(--dark)}
+[hidden]{display:none!important}
+#hero{background:linear-gradient(#5db7e8,#d3eefa);color:var(--dark);padding-bottom:0}
+#hero svg{display:block;width:100%;height:auto}#hero p{font-size:19px}
+#play{background:var(--clay);color:var(--dark)}
+#chaps{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px;margin-bottom:14px}#chaps button{flex:none;font-size:15px}
+#chaps [aria-current=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+#lines p{font-size:clamp(20px,2.6vw,25px);line-height:1.42;padding:6px 10px;margin:0 -10px 4px;border-radius:8px;max-width:46ch;cursor:pointer}
+#lines .now{background:#fff}
+#ask{background:var(--dark);color:#fff;border-radius:14px;padding:20px;margin:16px 0}#ask p{font-size:22px;line-height:1.35}
+.bar{margin-top:18px}
+.note{font-size:15px}
+#gun{background:var(--soft)}#gun svg{display:block;width:100%;max-height:420px}
+#bar{transform:rotate(0);transform-origin:262px 128px;transition:transform .5s}.open #bar{transform:rotate(34deg)}
+.part.hit{fill:var(--clay)}.shell{opacity:0}.open .shell{opacity:1}
+#parts [aria-pressed=true]{background:var(--clay);color:var(--dark);border-color:var(--clay)}
+#state{font-size:21px;font-weight:600;min-height:2.8em}
+#quiz{background:var(--dark);color:#fff}#sc{font-size:clamp(24px,3.6vw,34px);font-weight:600;line-height:1.25;min-height:3.8em;max-width:28ch}
+#safe{background:#fff;color:var(--dark);border-color:#fff}#stop{background:var(--clay);color:var(--dark);border-color:var(--clay)}#safe,#stop{flex:1 1 140px;min-height:76px;font-size:24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px}
+label.c{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start;cursor:pointer}label.c input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--clay)}
+#law{background:var(--soft)}a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header id="hero" class="band"><div class="in">
+<h1>Clay shooting car briefing</h1>
+<p>A safety lesson for Oliver, Isabel and Beatrice. Finish it before anyone touches a gun.</p>
+<div class="row"><button id="play" type="button">Read it aloud</button><span id="mins"></span></div>
+<p class="note" style="margin-top:12px"><strong>A passenger holds the phone, not the driver.</strong> Guns stay in their slips, out of reach, for the whole drive.</p></div>
+<svg viewBox="0 0 1100 330" role="img" aria-label="An orange clay flying over green hills" style="max-width:1240px;margin:auto">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8d4f"/><stop offset="1" stop-color="#e24a10"/></linearGradient></defs>
+<path d="M0 210Q190 110 420 190T820 150T1100 190V330H0Z" fill="#9ccf9b"/>
+<path d="M0 260Q260 170 560 245T1100 215V330H0Z" fill="#5aa765"/>
+<path d="M0 300Q330 235 700 290T1100 275V330H0Z" fill="#2d7a48"/>
+<path d="M90 300Q330 60 620 98" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 16" stroke-linecap="round"/>
+<g transform="translate(745 105) rotate(-12)"><path d="M-120 14Q-112 46 0 48T120 14Z" fill="#a93208"/><ellipse cy="10" rx="122" ry="31" fill="url(#g)"/><path d="M-84 2Q-72 -42 0 -44T84 2Q50 20 0 20T-84 2Z" fill="#f0601f"/><ellipse cy="-24" rx="54" ry="15" fill="#ff9a62"/><path d="M-119 8Q-100 -12 -82 -13" stroke="#ffc6a4" stroke-width="5" fill="none"/></g>
+<g fill="#1b5533"><path d="M60 306v-52h7v52z"/><ellipse cx="63" cy="238" rx="28" ry="38"/><path d="M1010 290v-42h7v42z"/><ellipse cx="1013" cy="232" rx="24" ry="33"/></g></svg></header>
+
+<main><section id="brief" class="band" style="background:var(--clay);color:var(--dark)"><div class="in">
+<div id="chaps" role="group" aria-label="Chapters"></div>
+<h2 id="ct"></h2><div id="lines"></div>
+<div id="ask"><p id="q"></p><p id="a" hidden></p><button id="show" type="button">Hear the answer</button></div>
+<div class="row bar"><button id="prev" type="button">Previous</button><button id="pp" class="main" type="button">Play</button><button id="next" type="button">Next chapter</button>
+<label class="row" for="rate">Speed <select id="rate"><option value=".85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Quick</option></select></label></div>
+<p id="msg" class="note" role="status" style="margin-top:14px">It stops at each question so everyone can answer. Tap any line to start from there. Keep the screen on, as locking the phone may stop the voice.</p>
+</div></section>
+
+<section id="gun" class="band"><div class="in"><h2>Open is how everyone knows it is safe</h2>
+<svg id="pic" viewBox="0 0 700 360" role="img" aria-label="Side view of an over-and-under shotgun">
+<path class="part" data-p="stock" d="M20 122Q14 124 16 134L30 206Q32 214 42 210L150 160Q176 150 200 152L206 112L150 106Q90 112 20 122Z" fill="#8a4b22"/>
+<path d="M22 130L150 114L200 118" stroke="#c07a45" stroke-width="4" fill="none"/>
+<g id="bar"><rect class="part" data-p="barrels" x="236" y="94" width="430" height="13" rx="3" fill="#3f4b52"/><rect class="part" data-p="barrels" x="236" y="109" width="430" height="13" rx="3" fill="#2f393f"/><path d="M240 97H660" stroke="#8d9ba3" stroke-width="2"/><path class="part" data-p="barrels" d="M272 123H440Q452 123 446 132Q440 140 420 140H290Q276 138 272 123Z" fill="#8a4b22"/>
+<rect class="part" data-p="muzzle" x="652" y="91" width="16" height="34" rx="3" fill="#1d2529"/><g class="shell"><rect x="231" y="96" width="7" height="9" fill="#d3eefa"/><rect x="231" y="111" width="7" height="9" fill="#d3eefa"/></g></g>
+<path class="part" data-p="action" d="M196 98H234V124H272Q276 138 262 146H214Q198 146 196 134Z" fill="#a9b4ba"/><path class="part" data-p="catch" d="M182 98Q190 88 212 94L210 101H182Z" fill="#59666d"/>
+<path d="M206 146Q206 178 230 178Q252 178 252 146" fill="none" stroke="#59666d" stroke-width="6"/><path class="part" data-p="trigger" d="M225 146H234Q226 156 234 168H226Q216 156 225 146Z" fill="#1478c8"/><circle cx="262" cy="130" r="5" fill="#59666d"/></svg>
+<p id="state" role="status"></p><div class="row" style="margin-bottom:14px"><button id="brk" style="background:var(--clay);color:var(--dark);border-color:var(--clay)" type="button">Close the gun</button></div>
+<div id="parts" class="row"></div><p class="note" style="margin-top:14px">A simple drawing of an over-and-under. Semi-automatics don't fold open: a bright flag in the open breech shows they are empty.</p></div></section>
+
+<section id="quiz" class="band"><div class="in"><h2>Safe or stop?</h2><p>Read each one out. Everybody shouts together, then tap the answer.</p>
+<p id="sc"></p><div class="row"><button id="safe" type="button">Safe</button><button id="stop" type="button">Stop</button></div>
+<div id="why" role="status" style="min-height:7.5em;margin-top:18px"></div><div class="row"><button id="nq" type="button" hidden>Next one</button><button id="hear" type="button">Read it aloud</button><span id="tot"></span></div></div></section>
+
+<section class="band"><div class="in"><h2>Find your stronger eye in the car</h2><div class="cols"><ol style="padding-left:1.3em;margin:0"><li>Look out at something far away, such as a tree or sign.</li><li>Stretch both arms out and make a small window with your hands around it.</li><li>Shut your left eye. If you can still see it, your right eye is stronger.</li><li>If it jumped out of the window, your left eye is stronger.</li></ol><p>Tell the instructor which eye it was. It helps decide which shoulder to shoot from and whether to cover an eye. Passengers only: the driver can have a go when you arrive.</p></div></div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in"><h2>When you arrive: adult checks</h2><p>Go through this parked, before the guns come out. Ticks are remembered on this phone.</p><div id="checks"></div></div></section>
+
+<section id="law" class="band"><div class="in"><h2>What each child needs from you</h2><div class="cols">
+<div><h3>Oliver, 17</h3><p>Hand over a job, such as leading the quiz. Oliver still follows the instructor like a beginner, because some experience is where shortcuts start. A 17-year-old can't be the supervising adult for a child under 15.</p></div>
+<div><h3>Isabel</h3><p>Age matters here. If Isabel is under 15, the same supervision rule as Beatrice's applies. Start with slow, straight-going clays and a gun that fits.</p></div>
+<div><h3>Beatrice, 9</h3><p>By law, someone aged 21 or over must supervise a child this age with a shotgun. Many grounds set their own minimum age, so ring first. If the gun is too heavy or too long, or Beatrice isn't keen, there's no shooting today. Pressing the trap button, spotting and scoring are proper jobs.</p></div></div>
+<h3 style="margin-top:28px">Ask the ground about certificates</h3><p>These notes are for Great Britain. Normally you need a shotgun certificate to have a shotgun. Many clay grounds have a police exemption, known as section 11(6), which lets visitors shoot there without one. Confirm that it covers your visit. If you're shooting on private land or using your own guns, check the lending rules with your police firearms team or BASC beforehand.</p>
+<p class="note">Official guidance to read: the <a href="https://cpsa.co.uk/our-sport/safety">Clay Pigeon Shooting Association</a>, <a href="https://basc.org.uk/firearms/young-people/young-people-and-shotguns/">BASC</a>, <a href="https://www.hse.gov.uk/PUBNS/ais43.pdf">HSE</a> and the <a href="https://www.legislation.gov.uk/ukpga/1968/27/section/22">Firearms Act 1968, section 22</a>. This prepares you for a lesson and doesn't replace a qualified instructor. The ground's own rules and the instructor always come first.</p></div></section></main>
+
+<script>{
+const $=i=>document.getElementById(i);
+const C=[
+["The big idea",["Today we're going clay pigeon shooting. A clay pigeon isn't a bird. It's a bright orange disc, about as wide as your hand, that a machine throws into the air.","We shoot at it with a shotgun. A shotgun fires lots of tiny pellets in a spreading cloud, which is how you can hit something moving.","It's great fun. But a shotgun is not a toy, and it's nothing like a computer game. It can kill somebody, and there's no restart button.","So here's the deal. We learn the rules now, and everyone follows them all day. That includes the grown-ups.","The biggest rule of all is this. Treat every gun as if it's loaded, even when somebody tells you it's empty."],"Beatrice, if somebody says a gun is empty, how do we treat it?","As if it's loaded. Every gun, every time."],
+["Where it points",["The end the shot comes out of is called the muzzle. Never let the muzzle point at a person. Not for a second, and not as a joke.","That means no pointing at feet, dogs or cars either.","When you're on the shooting stand, the muzzle always points out over the shooting ground, where the clays fly.","People make this mistake when they get excited. They hit a clay, then spin round to grin at everyone, and the gun spins with them.","So hit it, keep facing the front, and open the gun. Then you can grin.","If you ever see a gun pointing at somebody, say so loudly. You won't be in trouble."],"Isabel, you've just smashed your first clay and we're all cheering behind you. What do you do?","Keep facing forward with the gun pointing down the range. Open it, let the instructor take it or check it's empty, and then turn round."],
+["Open and empty",["Most clay guns fold open in the middle. We call that breaking the gun. When it's broken, it can't fire, and everybody can see whether there's a cartridge inside.","So a gun is always carried open and empty. It's only closed on the shooting stand, when it's your turn and the instructor says so.","Semi-automatic guns don't fold. They're kept empty with the working part locked open, and a bright flag shows it.","Before you pass a gun to anyone, open it, check it's empty, and show them. The person taking it checks as well.","There's a safety catch, but it's only a bit of metal and it can fail. It never replaces keeping the gun open, empty and pointing somewhere safe."],"Oliver, you've finished your turn and you're walking back. What does your gun look like?","Open and empty, with no cartridges in either barrel, and the muzzle pointing away from everyone. You check before you leave the stand."],
+["Fingers and cartridges",["Your finger stays off the trigger, resting along the side, until you're pointing at the clay and ready to shoot.","The instructor looks after the cartridges. Nobody loads until they're on the stand and told to. To begin with, it's one cartridge at a time.","Cartridges come in different sizes. A small one can slip down inside a bigger gun and block it, and the next shot could burst the barrel. So never mix them up, and never pick up a loose one and put it in a gun.","And never put a cartridge in your pocket to take home."],"Beatrice, you find a shiny yellow cartridge on the ground. What do you do?","Leave it there and tell the instructor or a grown-up. Never put it in a gun or in your pocket."],
+["Ears, eyes and clothes",["Shotguns are loud enough to damage your hearing for good. Ear defenders go on before we get near the shooting, and they stay on until we've walked away.","Safety glasses go on too. Bits of broken clay can fall from the sky, and they're sharp. A cap helps.","Wear shoes with closed toes, and tie long hair back.","If your ear defenders slip, or your glasses come off, say stop. Everyone can wait.","The gun pushes back into your shoulder when it fires. That's called recoil. Hold it snugly, with your cheek on the wood, and lean forward a little. If it hurts, tell us, and we'll stop.","Wash your hands before you eat, because cartridges can leave lead on your fingers."],"Isabel, when can you take your ear defenders off?","When we've moved well away from the shooting and a grown-up says it's all right. Not simply when your own turn is over."],
+["If something goes wrong",["If anyone shouts stop, everyone stops. Finger off the trigger, gun pointing down the range, and wait for the instructor. Anybody can shout it, even the youngest person there.","If you pull the trigger and only hear a click, don't open the gun and don't look at it. It might still go off. Keep it pointing down the range, keep still, and tell the instructor.","If a shot sounds odd, like a weak pop, stop. Something could be stuck in the barrel. Don't fire again until the instructor has checked it.","Never, ever look down the barrel to see what's wrong.","If a gun starts to fall, don't grab at it, because you could catch the trigger. Step back and call the instructor."],"Oliver, you pull the trigger and it goes click. No bang. Talk us through it.","Keep it pointing down the range, finger off the trigger, stay still and tell the instructor. Don't open it until they say so."],
+["Your turn to shoot",["While you wait, stand behind the shooter, where the instructor puts you. Don't talk to them or touch them. Don't wander off, and never go near the machine that throws the clays. Its arm can swing without warning.","When it's your turn, walk up and listen. The instructor stays right beside you.","Put your front foot forward, with a little more weight on it. Tuck the gun into your shoulder and rest your cheek on the wood.","When you're ready, call pull, and the clay will fly. Watch the clay, not the end of the gun. Follow it, keep the gun moving, and squeeze the trigger.","You'll miss some. Everybody does.","And you can say no thanks at any time, even when you're standing there. Nobody will mind."],"Everyone together. What are the three things we never forget?","Treat every gun as loaded. Never point it at anyone. Keep it open and empty until it's your turn. Do we all promise? Then we're ready to shoot."]];
+let ch=0,li=0,on=false,tok=0,ans=false;const S=window.speechSynthesis;
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+$('mins').textContent='About '+Math.ceil(C.flatMap(c=>[...c[1],c[2],c[3]]).join(' ').split(/\s+/).length/140+3)+' minutes, with time for answers';
+const say=(t,done)=>{const k=++tok;if(!S||!window.SpeechSynthesisUtterance){fail();return}S.cancel();
+ const u=new SpeechSynthesisUtterance(t),v=S.getVoices(),b=v.find(x=>/en[-_]GB/i.test(x.lang));if(b)u.voice=b;u.lang='en-GB';u.rate=+$('rate').value;
+ let st=false;u.onstart=()=>{st=true};u.onend=()=>{if(k===tok&&done)done()};u.onerror=()=>{if(k===tok)fail()};window._u=u;
+ setTimeout(()=>{if(k===tok){S.speak(u);setTimeout(()=>{if(k===tok&&!st&&!S.speaking)fail()},4000)}},60)};
+const fail=()=>{on=false;tok++;draw();$('msg').textContent='The voice isn\'t working here. Open this page in Safari or Chrome and try again, or have a passenger read the lines out.'};
+const quiet=()=>{on=false;tok++;if(S)S.cancel()};
+const draw=()=>{const c=C[ch];$('ct').textContent=c[0];
+ $('chaps').innerHTML=C.map((x,i)=>`<button type="button" data-i="${i}" aria-current="${i===ch}">${x[0]}</button>`).join('');
+ $('lines').innerHTML=c[1].map((x,i)=>`<p data-i="${i}" class="${i===li?'now':''}">${x}</p>`).join('');
+ $('q').textContent=c[2];$('a').textContent=c[3];$('a').hidden=!ans;$('show').textContent=!ans?'Hear the answer':ch<C.length-1?'Play next chapter':'Start the quiz';
+ $('pp').textContent=on?'Pause':'Play';$('prev').disabled=!ch;$('next').disabled=ch===C.length-1};
+const step=()=>{draw();const c=C[ch];if(li<c[1].length){const e=$('lines').children[li];e.scrollIntoView({block:'center'});say(c[1][li],()=>{li++;step()})}
+ else{$('ask').scrollIntoView({block:'center'});say(c[2],()=>{on=false;draw()})}};
+const go=(i,p)=>{quiet();ch=i;li=0;ans=false;on=p;if(p)step();else draw();const b=$('chaps').children[ch];$('chaps').scrollLeft=b.offsetLeft-$('chaps').offsetLeft-16};
+const toggle=()=>{if(on){quiet();draw()}else{on=true;if(li>=C[ch][1].length&&ans)li=0,ans=false;step()}};
+$('play').onclick=()=>go(0,true);$('pp').onclick=toggle;$('prev').onclick=()=>go(ch-1,on);$('next').onclick=()=>go(ch+1,on);
+$('rate').onchange=()=>{if(on)step()};
+$('chaps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,on)};
+$('lines').onclick=e=>{const p=e.target.closest('p');if(p){quiet();li=+p.dataset.i;ans=false;on=true;step()}};
+$('show').onclick=()=>{if(!ans){quiet();ans=true;li=C[ch][1].length;draw();say(C[ch][3])}else if(ch<C.length-1)go(ch+1,true);else{quiet();$('quiz').scrollIntoView()}};
+draw();
+
+const P={stock:['Stock','The wooden end. It sits snugly in your shoulder, with your cheek resting on top.'],barrels:['Barrels','Two tubes, one above the other. The shot travels down them. They get hot, so hold the wood.'],muzzle:['Muzzle','The dangerous end, where the shot comes out. It never points at anyone.'],action:['Action','The hinge in the middle. Open it to load, unload and prove the gun is empty.'],trigger:['Trigger','Finger off it until the gun is on the clay and you are ready to shoot.'],catch:['Safety catch','Helpful, but it can fail. Never rely on it.']};
+let open=true;$('pic').classList.add('open');
+const gs=()=>{$('pic').classList.toggle('open',open);$('brk').textContent=open?'Close the gun':'Open the gun';$('state').textContent=open?'Open: it can\'t fire, and you can see whether it\'s empty.':'Closed: nobody can tell if it\'s loaded. Only on the stand, pointing down the range.'};
+$('parts').innerHTML=Object.keys(P).map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${P[k][0]}</button>`).join('');
+const pick=k=>{document.querySelectorAll('.part').forEach(e=>e.classList.toggle('hit',e.dataset.p===k));document.querySelectorAll('#parts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));if(k)$('state').textContent=P[k][0]+': '+P[k][1]};
+$('parts').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)};$('brk').onclick=()=>{open=!open;pick('');gs()};gs();
+
+const Q=[["Oliver walks back from the stand with the gun open and empty.",1,"Everyone can see it can't fire. Keep the muzzle away from people as well."],["Isabel hits a clay and spins round to celebrate, still holding the gun.",0,"The muzzle has just swept past everyone. Face the front, open the gun, then celebrate."],["Beatrice takes off the ear defenders after finishing a turn.",0,"Other people are still shooting. They stay on until you're well away."],["The gun goes click with no bang, so Oliver opens it straight away to look.",0,"It could still go off. Keep it pointing down the range, stay still and tell the instructor."],["Isabel says, “I don't want a go today, thanks.”",1,"Always fine. Nobody has to shoot, and you can change your mind at any time."],["Beatrice shouts “Stop!” because a dog has run onto the field.",1,"Exactly right. Anyone can shout stop, whatever their age."],["The safety catch is on, so it's fine to point the gun at someone's feet.",0,"Safety catches can fail. Never point a gun at any part of anyone."],["Isabel rests a finger on the trigger while waiting to call pull.",0,"Finger along the side until the gun is on the clay and you're ready to shoot."],["A friend says, “It's empty, I checked.” Oliver opens it and checks as well.",1,"Perfect. Everybody who takes a gun checks it."],["One shot makes a weak little pop. Oliver fires the second barrel anyway.",0,"Something might be stuck in the gun. Stop, and let the instructor check it."],["Beatrice finds a loose cartridge and hands it to the shooter to use.",0,"It may be the wrong size, which can block and burst a gun. Leave it and tell the instructor."],["Isabel stands behind the shooter, in the spot the instructor chose.",1,"The right place. It's out of the way and the instructor can see you there."]];
+let n=0,sc=0,done=false;
+const qd=()=>{done=false;$('sc').textContent=Q[n][0];$('why').innerHTML='';$('nq').hidden=true;$('safe').disabled=$('stop').disabled=false;$('tot').textContent=`Question ${n+1} of ${Q.length}, ${sc} right`};
+const an=v=>{if(done)return;done=true;const ok=v===Q[n][1];sc+=ok;$('safe').disabled=$('stop').disabled=true;$('why').innerHTML=`<h3>${ok?'Yes':'Not quite'}: ${Q[n][1]?'that\'s safe':'stop'}</h3><p>${Q[n][2]}</p>`;$('tot').textContent=n<Q.length-1?`${sc} right so far`:`Finished: ${sc} out of ${Q.length}. ${sc===Q.length?'Full marks.':'Go over any you missed before you arrive.'}`;$('nq').hidden=false;$('nq').textContent=n<Q.length-1?'Next one':'Play again'};
+$('safe').onclick=()=>an(1);$('stop').onclick=()=>an(0);$('nq').onclick=()=>{if(++n>=Q.length)n=sc=0;quiet();draw();qd()};
+$('hear').onclick=()=>{quiet();draw();say(done?Q[n][2]:Q[n][0]+' Safe, or stop?')};qd();
+
+const K=["The ground knows a 9-year-old is coming and has agreed whether they can shoot","A qualified instructor is booked and will stay within arm's reach of each child","The ground has confirmed how certificates or its exemption cover everyone shooting","Someone aged 21 or over is supervising each child under 15","Each child has a gun that fits, light enough to hold up, with light, low-recoil cartridges","Ear defenders fit properly, including on Beatrice's smaller head","Everyone has safety glasses, closed shoes and a cap","We've asked for the ground's own rules, stop signal and waiting area","One adult watches the children who aren't shooting","We know where the first aid kit is, and the ground's address for a 999 call"];
+let ck=[];try{ck=JSON.parse(store('clay-checks'))||[]}catch(e){}
+$('checks').innerHTML=K.map((k,i)=>`<label class="c"><input type="checkbox" id="k${i}" ${ck[i]?'checked':''}><span>${k}</span></label>`).join('');
+$('checks').onchange=()=>store('clay-checks',JSON.stringify(K.map((_,i)=>$('k'+i).checked)));
+addEventListener('pagehide',()=>{if(S)S.cancel()});
+}</script></body></html>
