@@ -58,8 +58,7 @@ label.c{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)
 <h2 id="ct"></h2><div id="lines"></div>
 <div id="ask"><p id="q"></p><p id="a" hidden></p><button id="show" type="button">Hear the answer</button></div>
 <div class="row bar"><button id="prev" type="button">Previous</button><button id="pp" class="main" type="button">Play</button><button id="next" type="button">Next chapter</button>
-<label class="row" for="rate">Speed <select id="rate"><option value=".85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Quick</option></select></label>
-<label class="row" for="voice">Voice <select id="voice" style="max-width:230px"></select></label></div>
+<label class="row" for="rate">Speed <select id="rate"><option value=".85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Quick</option></select></label></div>
 <p id="msg" class="note" role="status" style="margin-top:14px">It stops at each question so everyone can answer. Tap any line to start from there. Keep the screen on, as locking the phone may stop the voice.</p>
 </div></section>
 
@@ -106,29 +105,33 @@ $('mins').textContent='About '+Math.ceil(C.flatMap(c=>[...c[1],c[2],c[3]]).join(
 const JOKE=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|espeak/i;
 const score=v=>(/en[-_]GB/i.test(v.lang)?10:0)+(/premium|enhanced|natural|neural|siri/i.test(v.name+v.voiceURI)?6:0)+(/google/i.test(v.name)?3:0)+(/daniel|kate|serena|martha|arthur|stephanie|jamie|sonia|ryan|libby/i.test(v.name)?2:0);
 const voices=()=>{const e=(S?S.getVoices():[]).filter(v=>/^en/i.test(v.lang)),g=e.filter(v=>!JOKE.test(v.name));return(g.length?g:e).sort((a,b)=>score(b)-score(a))};
-const fill=()=>{const l=voices(),w=$('voice').value||store('clay-voice');$('voice').replaceChildren(...l.map(v=>new Option(v.name,v.voiceURI)));if(l.some(v=>v.voiceURI===w))$('voice').value=w;$('voice').parentNode.hidden=!l.length};
-const say=(t,done)=>{const k=++tok;if(!S||!window.SpeechSynthesisUtterance){fail();return}S.cancel();
- const u=new SpeechSynthesisUtterance(t),b=voices().find(x=>x.voiceURI===$('voice').value)||voices()[0];if(b)u.voice=b;u.lang='en-GB';u.rate=+$('rate').value;
+// Recorded narration: one mp3 per line in audio/, named by chapter and line. The phone's own voice is only a backup.
+// One shared player, because iPhones only let a player the person has tapped carry on by itself.
+const au=new Audio(),clips={};
+const load=async()=>{for(const id of [...C.flatMap((c,i)=>[...c[1].map((_,j)=>`c${i}-${j}`),`c${i}-q`,`c${i}-a`]),...Q.flatMap((_,i)=>['q'+i,'w'+i])])try{const r=await fetch(`audio/${id}.mp3`);if(r.ok)clips[id]=URL.createObjectURL(await r.blob())}catch(e){}};
+const say=(id,t,done)=>{const k=++tok;if(S)S.cancel();let bad=false;const back=()=>{if(k===tok&&!bad){bad=true;robot(t,done)}};
+ au.onended=()=>{if(k===tok&&done)done()};au.onerror=back;au.src=clips[id]||`audio/${id}.mp3`;au.defaultPlaybackRate=au.playbackRate=+$('rate').value;
+ au.play().catch(back)};
+const robot=(t,done)=>{const k=++tok;if(!S||!window.SpeechSynthesisUtterance){fail();return}S.cancel();
+ const u=new SpeechSynthesisUtterance(t),b=voices()[0];if(b)u.voice=b;u.lang='en-GB';u.rate=+$('rate').value;
  let st=false;u.onstart=()=>{st=true};u.onend=()=>{if(k===tok&&done)done()};u.onerror=()=>{if(k===tok)fail()};window._u=u;
  setTimeout(()=>{if(k===tok){S.speak(u);setTimeout(()=>{if(k===tok&&!st&&!S.speaking)fail()},4000)}},60)};
 const fail=()=>{on=false;tok++;draw();$('msg').textContent='The voice isn\'t working here. Open this page in Safari or Chrome and try again, or have a passenger read the lines out.'};
-const quiet=()=>{on=false;tok++;if(S)S.cancel()};
+const quiet=()=>{on=false;tok++;au.pause();if(S)S.cancel()};
 const draw=()=>{const c=C[ch];$('ct').textContent=c[0];
  $('chaps').innerHTML=C.map((x,i)=>`<button type="button" data-i="${i}" aria-current="${i===ch}">${x[0]}</button>`).join('');
  $('lines').innerHTML=c[1].map((x,i)=>`<p data-i="${i}" class="${i===li?'now':''}">${x}</p>`).join('');
  $('q').textContent=c[2];$('a').textContent=c[3];$('a').hidden=!ans;$('show').textContent=!ans?'Hear the answer':ch<C.length-1?'Play next chapter':'Start the quiz';
  $('pp').textContent=on?'Pause':'Play';$('prev').disabled=!ch;$('next').disabled=ch===C.length-1};
-const step=()=>{draw();const c=C[ch];if(li<c[1].length){const e=$('lines').children[li];e.scrollIntoView({block:'center'});say(c[1][li],()=>{li++;step()})}
- else{$('ask').scrollIntoView({block:'center'});say(c[2],()=>{on=false;draw()})}};
+const step=()=>{draw();const c=C[ch];if(li<c[1].length){const e=$('lines').children[li];e.scrollIntoView({block:'center'});say(`c${ch}-${li}`,c[1][li],()=>{li++;step()})}
+ else{$('ask').scrollIntoView({block:'center'});say(`c${ch}-q`,c[2],()=>{on=false;draw()})}};
 const go=(i,p)=>{quiet();ch=i;li=0;ans=false;on=p;if(p)step();else draw();const b=$('chaps').children[ch];$('chaps').scrollLeft=b.offsetLeft-$('chaps').offsetLeft-16};
 const toggle=()=>{if(on){quiet();draw()}else{on=true;if(li>=C[ch][1].length&&ans)li=0,ans=false;step()}};
 $('play').onclick=()=>go(0,true);$('pp').onclick=toggle;$('prev').onclick=()=>go(ch-1,on);$('next').onclick=()=>go(ch+1,on);
-$('rate').onchange=()=>{if(on)step()};
-$('voice').onchange=()=>{store('clay-voice',$('voice').value);if(on)step();else say('This is how I sound now.')};
-fill();if(S&&S.addEventListener)S.addEventListener('voiceschanged',fill);
+$('rate').onchange=()=>{au.defaultPlaybackRate=au.playbackRate=+$('rate').value};
 $('chaps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,on)};
 $('lines').onclick=e=>{const p=e.target.closest('p');if(p){quiet();li=+p.dataset.i;ans=false;on=true;step()}};
-$('show').onclick=()=>{if(!ans){quiet();ans=true;li=C[ch][1].length;draw();say(C[ch][3])}else if(ch<C.length-1)go(ch+1,true);else{quiet();$('quiz').scrollIntoView()}};
+$('show').onclick=()=>{if(!ans){quiet();ans=true;li=C[ch][1].length;draw();say(`c${ch}-a`,C[ch][3])}else if(ch<C.length-1)go(ch+1,true);else{quiet();$('quiz').scrollIntoView()}};
 draw();
 
 const P={stock:['Stock','The wooden end. It sits snugly in your shoulder, with your cheek resting on top.'],barrels:['Barrels','Two tubes, one above the other. The shot travels down them. They get hot, so hold the wood.'],muzzle:['Muzzle','The dangerous end, where the shot comes out. It never points at anyone.'],action:['Action','The hinge in the middle. Open it to load, unload and prove the gun is empty.'],trigger:['Trigger','Finger off it until the gun is on the clay and you are ready to shoot.'],catch:['Safety catch','Helpful, but it can fail. Never rely on it.']};
@@ -143,11 +146,11 @@ let n=0,sc=0,done=false;
 const qd=()=>{done=false;$('sc').textContent=Q[n][0];$('why').innerHTML='';$('nq').hidden=true;$('safe').disabled=$('stop').disabled=false;$('tot').textContent=`Question ${n+1} of ${Q.length}, ${sc} right`};
 const an=v=>{if(done)return;done=true;const ok=v===Q[n][1];sc+=ok;$('safe').disabled=$('stop').disabled=true;$('why').innerHTML=`<h3>${ok?'Yes':'Not quite'}: ${Q[n][1]?'that\'s safe':'stop'}</h3><p>${Q[n][2]}</p>`;$('tot').textContent=n<Q.length-1?`${sc} right so far`:`Finished: ${sc} out of ${Q.length}. ${sc===Q.length?'Full marks.':'Go over any you missed before you arrive.'}`;$('nq').hidden=false;$('nq').textContent=n<Q.length-1?'Next one':'Play again'};
 $('safe').onclick=()=>an(1);$('stop').onclick=()=>an(0);$('nq').onclick=()=>{if(++n>=Q.length)n=sc=0;quiet();draw();qd()};
-$('hear').onclick=()=>{quiet();draw();say(done?Q[n][2]:Q[n][0]+' Safe, or stop?')};qd();
+$('hear').onclick=()=>{quiet();draw();say(done?'w'+n:'q'+n,done?Q[n][2]:Q[n][0]+' Safe, or stop?')};qd();
 
 const K=["The ground knows a 9-year-old is coming and has agreed whether they can shoot","A qualified instructor is booked and will stay within arm's reach of each child","The ground has confirmed how certificates or its exemption cover everyone shooting","Someone aged 21 or over is supervising each child under 15","Each child has a gun that fits, light enough to hold up, with light, low-recoil cartridges","Ear defenders fit properly, including on Beatrice's smaller head","Everyone has safety glasses, closed shoes and a cap","We've asked for the ground's own rules, stop signal and waiting area","One adult watches the children who aren't shooting","We know where the first aid kit is, and the ground's address for a 999 call"];
 let ck=[];try{ck=JSON.parse(store('clay-checks'))||[]}catch(e){}
 $('checks').innerHTML=K.map((k,i)=>`<label class="c"><input type="checkbox" id="k${i}" ${ck[i]?'checked':''}><span>${k}</span></label>`).join('');
 $('checks').onchange=()=>store('clay-checks',JSON.stringify(K.map((_,i)=>$('k'+i).checked)));
-addEventListener('pagehide',()=>{if(S)S.cancel()});
+load();addEventListener('pagehide',()=>{au.pause();if(S)S.cancel()});
 }</script></body></html>
